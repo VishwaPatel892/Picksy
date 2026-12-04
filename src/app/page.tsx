@@ -223,11 +223,6 @@ export default function Home() {
           <div className="absolute top-1/2 -right-32 w-80 h-80 bg-[#9333EA]/10 rounded-full blur-3xl pointer-events-none -z-10" />
 
           <div className="max-w-5xl mx-auto text-center relative z-10">
-            <div className="inline-flex items-center gap-2 bg-[#171326] border border-[#A855F7]/40 px-4 py-1.5 rounded-full mb-6 text-xs sm:text-sm font-semibold text-[#D8B4FE] shadow-sm shadow-purple-950/50">
-              <Sparkles size={14} className="text-[#A855F7] animate-pulse" />
-              <span>The #1 Verified Student Marketplace</span>
-            </div>
-
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-[#F8FAFC] tracking-tight leading-[1.15]">
               Your Campus. <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#C084FC] via-[#A855F7] to-[#D8B4FE]">

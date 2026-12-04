@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import type { IProduct, IEnquiry } from "@/types/product";
@@ -23,6 +24,7 @@ import {
 } from "lucide-react";
 
 export default function DashboardPage() {
+  const router = useRouter();
   const [sellerName, setSellerName] = useState(() => {
     if (typeof window !== "undefined") {
       return localStorage.getItem("Picksy-seller-name") || "";
@@ -77,16 +79,40 @@ export default function DashboardPage() {
   }, []);
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      if (sellerName) {
+    let isMounted = true;
+
+    async function initDashboard() {
+      try {
+        const res = await fetch("/api/auth/me", { cache: "no-store" });
+        if (res.status === 401) {
+          router.replace("/login?callbackUrl=/dashboard");
+          return;
+        }
+        if (res.ok) {
+          const data = await res.json();
+          if (isMounted && data.user?.name) {
+            localStorage.setItem("Picksy-seller-name", data.user.name);
+            setSellerName(data.user.name);
+            setNameInput(data.user.name);
+            loadDashboardData(data.user.name);
+            return;
+          }
+        }
+      } catch {
+        // Ignore
+      }
+      if (isMounted && sellerName) {
         loadDashboardData(sellerName);
-      } else {
+      } else if (isMounted) {
         setLoading(false);
       }
-    }, 0);
+    }
 
-    return () => clearTimeout(timer);
-  }, [sellerName, loadDashboardData]);
+    initDashboard();
+    return () => {
+      isMounted = false;
+    };
+  }, [router, sellerName, loadDashboardData]);
 
   function handleSaveSellerName(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();

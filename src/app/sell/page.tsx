@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -41,6 +41,23 @@ export default function SellPage() {
   const [aiGenerating, setAiGenerating] = useState(false);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    async function syncUser() {
+      try {
+        const res = await fetch("/api/auth/me");
+        if (res.ok) {
+          const data = await res.json();
+          if (data.user?.name) {
+            setSeller((prev) => prev || data.user.name);
+          }
+        }
+      } catch {
+        // Ignore
+      }
+    }
+    syncUser();
+  }, []);
 
   // Category emoji suggestions
   function handleCategoryChange(cat: string) {
