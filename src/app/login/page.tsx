@@ -2,7 +2,7 @@
 
 import { useState, Suspense } from "react";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import {
@@ -17,7 +17,6 @@ import {
 } from "lucide-react";
 
 function LoginForm() {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const registered = searchParams.get("registered") === "true";
   const reset = searchParams.get("reset") === "true";
@@ -69,8 +68,8 @@ function LoginForm() {
         window.dispatchEvent(new Event("picksy-auth-changed"));
       }
 
-      router.push(callbackUrl);
-      router.refresh();
+      // Full navigation ensures the browser sends the new session cookie to middleware/proxy
+      window.location.assign(callbackUrl);
     } catch {
       setError("Something went wrong. Please try again.");
     } finally {
