@@ -33,6 +33,12 @@ const ProductSchema = new Schema(
       required: true,
       trim: true,
     },
+    sellerId: {
+      type: Schema.Types.ObjectId,
+      ref: "User",
+      default: null,
+      index: true,
+    },
     description: {
       type: String,
       required: true,
