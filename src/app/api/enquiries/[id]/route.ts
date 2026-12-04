@@ -1,27 +1,36 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import mongoose from "mongoose";
 import connectDB from "@/lib/db";
 import Enquiry from "@/models/Enquiry";
 import Product from "@/models/Product";
 import Notification from "@/models/Notification";
+import { getSession, isProductOwner } from "@/lib/auth";
 
 type RouteContext = {
   params: Promise<{ id: string }>;
 };
 
-export async function PUT(request: Request, { params }: RouteContext) {
+export async function PUT(request: NextRequest, { params }: RouteContext) {
   return handleUpdate(request, params);
 }
 
-export async function PATCH(request: Request, { params }: RouteContext) {
+export async function PATCH(request: NextRequest, { params }: RouteContext) {
   return handleUpdate(request, params);
 }
 
 async function handleUpdate(
-  request: Request,
+  request: NextRequest,
   paramsPromise: Promise<{ id: string }>
 ) {
   try {
+    const session = await getSession(request);
+    if (!session) {
+      return NextResponse.json(
+        { message: "Authentication required." },
+        { status: 401 }
+      );
+    }
+
     await connectDB();
 
     const { id } = await paramsPromise;
@@ -68,6 +77,13 @@ async function handleUpdate(
       return NextResponse.json(
         { message: "The product associated with this enquiry no longer exists." },
         { status: 404 }
+      );
+    }
+
+    if (!isProductOwner(productDoc, session)) {
+      return NextResponse.json(
+        { message: "Only the seller of this product can respond to enquiries." },
+        { status: 403 }
       );
     }
 

@@ -1,10 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
 import connectDB from "@/lib/db";
 import Notification from "@/models/Notification";
+import { getSession } from "@/lib/auth";
 
-// GET: Fetch notifications
+// GET: Fetch notifications (requires authentication)
 export async function GET(request: NextRequest) {
   try {
+    const session = await getSession(request);
+    if (!session) {
+      return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
+    }
+
     await connectDB();
 
     const { searchParams } = new URL(request.url);
@@ -43,6 +49,11 @@ export async function GET(request: NextRequest) {
 // PATCH: Mark all as read for recipient
 export async function PATCH(request: NextRequest) {
   try {
+    const session = await getSession(request);
+    if (!session) {
+      return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
+    }
+
     await connectDB();
 
     const body = await request.json();

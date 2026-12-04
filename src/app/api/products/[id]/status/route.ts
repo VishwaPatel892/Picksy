@@ -1,16 +1,25 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import mongoose from "mongoose";
 import connectDB from "@/lib/db";
 import Product from "@/models/Product";
 import Notification from "@/models/Notification";
+import { getSession, isProductOwner } from "@/lib/auth";
 
 type RouteContext = {
   params: Promise<{ id: string }>;
 };
 
 // PATCH: Update product status
-export async function PATCH(request: Request, { params }: RouteContext) {
+export async function PATCH(request: NextRequest, { params }: RouteContext) {
   try {
+    const session = await getSession(request);
+    if (!session) {
+      return NextResponse.json(
+        { message: "Authentication required." },
+        { status: 401 }
+      );
+    }
+
     const { id } = await params;
 
     if (!mongoose.Types.ObjectId.isValid(id)) {
@@ -40,6 +49,21 @@ export async function PATCH(request: Request, { params }: RouteContext) {
     }
 
     await connectDB();
+
+    const existingProduct = await Product.findById(id).lean();
+    if (!existingProduct) {
+      return NextResponse.json(
+        { message: "Product not found" },
+        { status: 404 }
+      );
+    }
+
+    if (!isProductOwner(existingProduct, session)) {
+      return NextResponse.json(
+        { message: "You do not have permission to update this listing." },
+        { status: 403 }
+      );
+    }
 
     const updatedProduct = await Product.findByIdAndUpdate(
       id,

@@ -1,10 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
 import connectDB from "@/lib/db";
 import Product from "@/models/Product";
+import { getSession } from "@/lib/auth";
 
-// GET: Fetch products with filtering, search, and sorting
+// GET: Fetch products with filtering, search, and sorting (requires authentication)
 export async function GET(request: NextRequest) {
   try {
+    const session = await getSession(request);
+    if (!session) {
+      return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
+    }
+
     await connectDB();
 
     const { searchParams } = new URL(request.url);
@@ -108,9 +114,17 @@ export async function GET(request: NextRequest) {
   }
 }
 
-// POST: Add a new product
+// POST: Add a new product (requires authentication)
 export async function POST(request: NextRequest) {
   try {
+    const session = await getSession(request);
+    if (!session) {
+      return NextResponse.json(
+        { message: "Authentication required. Please log in to create a listing." },
+        { status: 401 }
+      );
+    }
+
     await connectDB();
 
     const body = await request.json();
@@ -178,7 +192,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Create product
+    // Create product linked to authenticated user
     const newProduct = await Product.create({
       name: name.trim(),
       price: productPrice,
@@ -186,7 +200,8 @@ export async function POST(request: NextRequest) {
       condition: condition.trim(),
       emoji: emoji || "📦",
       image: image || "",
-      seller: seller.trim(),
+      seller: seller?.trim() || session.name,
+      sellerId: session.userId,
       description: description.trim(),
       phone: cleanPhone,
       listingType: selectedType,
