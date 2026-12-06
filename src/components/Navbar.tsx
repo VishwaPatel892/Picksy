@@ -146,25 +146,22 @@ export default function Navbar() {
     : [];
 
   return (
-    <nav className="bg-[#090711]/95 backdrop-blur-md border-b border-[#302641] sticky top-0 z-50">
+    <nav className="bg-[#000000]/95 backdrop-blur-md border-b border-[#292929] sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16 items-center gap-3">
           {/* Logo & Branding */}
           <Link
             href="/"
-            className="flex items-center gap-2.5 text-[#F8FAFC] hover:opacity-90 transition shrink-0 group"
+            className="flex items-center gap-2.5 text-[#FFFFFF] hover:opacity-90 transition shrink-0 group"
           >
-            <div className="bg-[#1E1930] p-2 rounded-xl text-[#A855F7] border border-[#302641] group-hover:border-[#A855F7]/50 transition shadow-[0_0_15px_-3px_rgba(168,85,247,0.3)]">
+            <div className="bg-[#111111] p-2 rounded-xl text-[#B7F000] border border-[#292929] group-hover:border-[#B7F000]/60 transition">
               <ShoppingBag size={20} />
             </div>
             <div className="flex items-center">
-              <span className="text-lg sm:text-xl font-bold tracking-tight text-[#F8FAFC]">
-                Pick
-                <span className="text-[#A855F7] drop-shadow-[0_0_12px_rgba(168,85,247,0.5)]">
-                  sy
-                </span>
+              <span className="text-lg sm:text-xl font-bold tracking-tight text-[#FFFFFF]">
+                Pick<span className="text-[#B7F000]">sy</span>
               </span>
-              <span className="hidden xl:inline-block text-[10px] bg-[#1E1930] text-[#C084FC] px-2 py-0.5 rounded-full font-medium ml-2 border border-[#302641]">
+              <span className="hidden xl:inline-block text-[10px] bg-[#111111] text-[#A3A3A3] px-2.5 py-0.5 rounded-full font-medium ml-2.5 border border-[#292929]">
                 Student Marketplace
               </span>
             </div>
@@ -181,11 +178,14 @@ export default function Navbar() {
                   href={link.href}
                   className={`text-xs xl:text-sm font-medium transition flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg shrink-0 ${
                     isActive
-                      ? "text-[#A855F7] bg-[#171326] border border-[#302641] font-semibold shadow-[0_0_12px_-3px_rgba(168,85,247,0.25)]"
-                      : "text-[#A1A1AA] hover:text-[#F8FAFC] hover:bg-[#100D1B]"
+                      ? "text-[#B7F000] bg-[#111111] border border-[#292929] font-semibold"
+                      : "text-[#A3A3A3] hover:text-[#FFFFFF] hover:bg-[#111111]"
                   }`}
                 >
-                  <Icon size={14} className="shrink-0" />
+                  <Icon
+                    size={14}
+                    className={`shrink-0 ${isActive ? "text-[#B7F000]" : "text-[#737373]"}`}
+                  />
                   <span>{link.label}</span>
                 </Link>
               );
@@ -197,8 +197,8 @@ export default function Navbar() {
                   href="/my-listings"
                   className={`text-xs xl:text-sm font-medium transition flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg shrink-0 ${
                     pathname === "/my-listings"
-                      ? "text-[#A855F7] bg-[#171326] border border-[#302641] font-semibold"
-                      : "text-[#A1A1AA] hover:text-[#F8FAFC] hover:bg-[#100D1B]"
+                      ? "text-[#B7F000] bg-[#111111] border border-[#292929] font-semibold"
+                      : "text-[#A3A3A3] hover:text-[#FFFFFF] hover:bg-[#111111]"
                   }`}
                 >
                   <Package size={14} className="shrink-0" />
@@ -207,12 +207,12 @@ export default function Navbar() {
 
                 <Link
                   href="/notifications"
-                  className="relative p-2 text-[#A1A1AA] hover:text-[#A855F7] rounded-xl hover:bg-[#171326] transition border border-transparent hover:border-[#302641] shrink-0"
+                  className="relative p-2 text-[#A3A3A3] hover:text-[#B7F000] rounded-xl hover:bg-[#111111] transition border border-transparent hover:border-[#292929] shrink-0"
                   title="Notifications"
                 >
                   <Bell size={18} />
                   {unreadCount > 0 && (
-                    <span className="absolute top-1 right-1 bg-[#EF4444] text-[#F8FAFC] text-[10px] font-bold rounded-full h-4 w-4 flex items-center justify-center shadow-[0_0_8px_rgba(239,68,68,0.7)]">
+                    <span className="absolute top-1 right-1 bg-[#B7F000] text-[#000000] text-[10px] font-bold rounded-full h-4 w-4 flex items-center justify-center">
                       {unreadCount > 9 ? "9+" : unreadCount}
                     </span>
                   )}
@@ -220,7 +220,7 @@ export default function Navbar() {
 
                 <Link
                   href="/profile"
-                  className="flex items-center gap-2 text-xs text-[#D8B4FE] bg-[#171326] border border-[#302641] px-2.5 py-1.5 rounded-xl hover:border-[#A855F7]/50 transition shrink-0 max-w-[140px]"
+                  className="flex items-center gap-2 text-xs text-[#FFFFFF] bg-[#111111] border border-[#292929] px-2.5 py-1.5 rounded-xl hover:border-[#B7F000]/60 transition shrink-0 max-w-[140px]"
                   title="My Profile"
                 >
                   {authUser.profileImage ? (
@@ -231,14 +231,14 @@ export default function Navbar() {
                       className="w-5 h-5 rounded-full object-cover shrink-0"
                     />
                   ) : (
-                    <User size={14} className="text-[#A855F7] shrink-0" />
+                    <User size={14} className="text-[#B7F000] shrink-0" />
                   )}
                   <span className="truncate font-medium">{authUser.name}</span>
                 </Link>
 
                 <Link
                   href="/sell"
-                  className="inline-flex items-center gap-1.5 bg-[#A855F7] text-[#F8FAFC] text-xs xl:text-sm font-semibold px-3 py-2 rounded-xl hover:bg-[#9333EA] transition shadow-[0_0_18px_-3px_rgba(168,85,247,0.45)] shrink-0"
+                  className="inline-flex items-center gap-1.5 bg-[#B7F000] text-[#000000] text-xs xl:text-sm font-semibold px-3.5 py-2 rounded-xl hover:bg-[#A2D900] transition shrink-0"
                 >
                   <PlusCircle size={15} />
                   <span>Sell</span>
@@ -247,7 +247,7 @@ export default function Navbar() {
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="p-2 text-[#A1A1AA] hover:text-[#FCA5A5] rounded-xl hover:bg-[#EF4444]/10 transition border border-transparent hover:border-[#EF4444]/30 shrink-0 cursor-pointer"
+                  className="p-2 text-[#A3A3A3] hover:text-[#EF4444] rounded-xl hover:bg-[#1A1A1A] transition border border-transparent hover:border-[#292929] shrink-0 cursor-pointer"
                   title="Logout"
                   aria-label="Logout"
                 >
@@ -258,7 +258,7 @@ export default function Navbar() {
               <>
                 <Link
                   href="/login"
-                  className="inline-flex items-center gap-1.5 text-xs xl:text-sm font-medium text-[#D8B4FE] hover:text-[#F8FAFC] bg-[#171326] border border-[#302641] hover:border-[#A855F7]/50 px-3 py-1.5 rounded-xl transition shrink-0"
+                  className="inline-flex items-center gap-1.5 text-xs xl:text-sm font-medium text-[#FFFFFF] hover:text-[#B7F000] bg-[#111111] border border-[#292929] hover:border-[#B7F000]/60 px-3.5 py-2 rounded-xl transition shrink-0"
                 >
                   <LogIn size={14} />
                   <span>Login</span>
@@ -266,7 +266,7 @@ export default function Navbar() {
 
                 <Link
                   href="/signup"
-                  className="inline-flex items-center gap-1.5 bg-[#A855F7] text-[#F8FAFC] text-xs xl:text-sm font-semibold px-3.5 py-2 rounded-xl hover:bg-[#9333EA] transition shadow-[0_0_18px_-3px_rgba(168,85,247,0.45)] shrink-0"
+                  className="inline-flex items-center gap-1.5 bg-[#B7F000] text-[#000000] text-xs xl:text-sm font-semibold px-3.5 py-2 rounded-xl hover:bg-[#A2D900] transition shrink-0"
                 >
                   <UserPlus size={14} />
                   <span>Sign Up</span>
@@ -281,7 +281,7 @@ export default function Navbar() {
               <>
                 <Link
                   href="/sell"
-                  className="inline-flex items-center gap-1 bg-[#A855F7] text-[#F8FAFC] text-xs font-semibold px-3 py-1.5 rounded-lg hover:bg-[#9333EA] transition"
+                  className="inline-flex items-center gap-1 bg-[#B7F000] text-[#000000] text-xs font-semibold px-3 py-1.5 rounded-lg hover:bg-[#A2D900] transition"
                 >
                   <PlusCircle size={14} />
                   <span>Sell</span>
@@ -289,12 +289,12 @@ export default function Navbar() {
 
                 <Link
                   href="/notifications"
-                  className="relative p-2 text-[#A1A1AA] hover:text-[#A855F7] rounded-lg"
+                  className="relative p-2 text-[#A3A3A3] hover:text-[#B7F000] rounded-lg"
                   title="Notifications"
                 >
                   <Bell size={20} />
                   {unreadCount > 0 && (
-                    <span className="absolute top-1 right-1 bg-[#EF4444] text-white text-[10px] font-bold rounded-full h-4 w-4 flex items-center justify-center">
+                    <span className="absolute top-1 right-1 bg-[#B7F000] text-[#000000] text-[10px] font-bold rounded-full h-4 w-4 flex items-center justify-center">
                       {unreadCount > 9 ? "9+" : unreadCount}
                     </span>
                   )}
@@ -303,7 +303,7 @@ export default function Navbar() {
             ) : (
               <Link
                 href="/login"
-                className="inline-flex items-center gap-1 bg-[#A855F7] text-[#F8FAFC] text-xs font-semibold px-3 py-1.5 rounded-lg hover:bg-[#9333EA] transition"
+                className="inline-flex items-center gap-1 bg-[#B7F000] text-[#000000] text-xs font-semibold px-3 py-1.5 rounded-lg hover:bg-[#A2D900] transition"
               >
                 <LogIn size={14} />
                 <span>Login</span>
@@ -312,7 +312,7 @@ export default function Navbar() {
 
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 text-[#A1A1AA] hover:text-[#F8FAFC] rounded-lg border border-[#302641] bg-[#171326]"
+              className="p-2 text-[#A3A3A3] hover:text-[#FFFFFF] rounded-lg border border-[#292929] bg-[#111111]"
               aria-label="Toggle navigation menu"
             >
               {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
@@ -323,7 +323,7 @@ export default function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden border-t border-[#302641] bg-[#100D1B] px-4 pt-3 pb-6 space-y-1.5 shadow-xl">
+        <div className="lg:hidden border-t border-[#292929] bg-[#0A0A0A] px-4 pt-3 pb-6 space-y-1.5">
           {navLinks.map((link) => {
             const isActive = pathname === link.href;
             const Icon = link.icon;
@@ -334,11 +334,11 @@ export default function Navbar() {
                 onClick={() => setMobileMenuOpen(false)}
                 className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition ${
                   isActive
-                    ? "bg-[#171326] text-[#A855F7] font-semibold border border-[#302641]"
-                    : "text-[#A1A1AA] hover:text-[#F8FAFC] hover:bg-[#171326]"
+                    ? "bg-[#111111] text-[#B7F000] font-semibold border border-[#292929]"
+                    : "text-[#A3A3A3] hover:text-[#FFFFFF] hover:bg-[#111111]"
                 }`}
               >
-                <Icon size={18} className="text-[#A855F7]" />
+                <Icon size={18} className="text-[#B7F000]" />
                 <span>{link.mobileLabel}</span>
               </Link>
             );
@@ -349,32 +349,32 @@ export default function Navbar() {
               <Link
                 href="/my-listings"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#A1A1AA] hover:text-[#F8FAFC] hover:bg-[#171326] transition"
+                className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#A3A3A3] hover:text-[#FFFFFF] hover:bg-[#111111] transition"
               >
-                <Package size={18} className="text-[#A855F7]" />
+                <Package size={18} className="text-[#B7F000]" />
                 <span>My Listings</span>
               </Link>
 
               <Link
                 href="/profile"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#A1A1AA] hover:text-[#F8FAFC] hover:bg-[#171326] transition"
+                className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#A3A3A3] hover:text-[#FFFFFF] hover:bg-[#111111] transition"
               >
-                <User size={18} className="text-[#A855F7]" />
+                <User size={18} className="text-[#B7F000]" />
                 <span>Profile ({authUser.name})</span>
               </Link>
 
               <Link
                 href="/notifications"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#A1A1AA] hover:bg-[#171326] transition"
+                className="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#A3A3A3] hover:bg-[#111111] transition"
               >
                 <span className="flex items-center gap-3">
-                  <Bell size={18} className="text-[#A855F7]" />
+                  <Bell size={18} className="text-[#B7F000]" />
                   Notifications
                 </span>
                 {unreadCount > 0 && (
-                  <span className="bg-[#EF4444] text-white text-xs px-2 py-0.5 rounded-full font-bold">
+                  <span className="bg-[#B7F000] text-[#000000] text-xs px-2 py-0.5 rounded-full font-bold">
                     {unreadCount} new
                   </span>
                 )}
@@ -384,7 +384,7 @@ export default function Navbar() {
                 <Link
                   href="/sell"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center justify-center gap-2 w-full bg-[#A855F7] text-white text-sm font-semibold py-3 rounded-xl hover:bg-[#9333EA] transition"
+                  className="flex items-center justify-center gap-2 w-full bg-[#B7F000] text-[#000000] text-sm font-semibold py-3 rounded-xl hover:bg-[#A2D900] transition"
                 >
                   <PlusCircle size={17} />
                   <span>Sell Product</span>
@@ -393,7 +393,7 @@ export default function Navbar() {
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="flex items-center justify-center gap-2 w-full bg-[#EF4444]/15 border border-[#EF4444]/40 text-[#FCA5A5] text-sm font-semibold py-2.5 rounded-xl hover:bg-[#EF4444]/25 transition cursor-pointer"
+                  className="flex items-center justify-center gap-2 w-full bg-[#111111] border border-[#292929] text-[#EF4444] text-sm font-semibold py-2.5 rounded-xl hover:bg-[#1A1A1A] transition cursor-pointer"
                 >
                   <LogOut size={16} />
                   <span>Logout</span>
@@ -405,7 +405,7 @@ export default function Navbar() {
               <Link
                 href="/login"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center justify-center gap-2 bg-[#171326] border border-[#302641] text-[#F8FAFC] text-sm font-semibold py-2.5 rounded-xl"
+                className="flex items-center justify-center gap-2 bg-[#111111] border border-[#292929] text-[#FFFFFF] text-sm font-semibold py-2.5 rounded-xl"
               >
                 <LogIn size={16} />
                 <span>Login</span>
@@ -413,7 +413,7 @@ export default function Navbar() {
               <Link
                 href="/signup"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center justify-center gap-2 bg-[#A855F7] text-white text-sm font-semibold py-2.5 rounded-xl"
+                className="flex items-center justify-center gap-2 bg-[#B7F000] text-[#000000] text-sm font-semibold py-2.5 rounded-xl"
               >
                 <UserPlus size={16} />
                 <span>Sign Up</span>

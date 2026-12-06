@@ -17,7 +17,7 @@ export default function SearchBar({
 }: SearchBarProps) {
   return (
     <div className="relative w-full">
-      <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-[#A855F7]">
+      <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-[#737373]">
         <Search size={18} />
       </div>
 
@@ -26,7 +26,7 @@ export default function SearchBar({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="w-full pl-11 pr-10 py-3 bg-[#171326] border border-[#302641] rounded-2xl text-[#F8FAFC] placeholder-[#71717A] text-sm focus:outline-none focus:border-[#A855F7] focus:ring-1 focus:ring-[#A855F7] focus:shadow-[0_0_18px_-3px_rgba(168,85,247,0.35)] transition shadow-inner"
+        className="w-full pl-11 pr-10 py-3 bg-[#111111] border border-[#292929] rounded-xl text-[#FFFFFF] placeholder-[#737373] text-sm focus:outline-none focus:border-[#B7F000] focus:ring-1 focus:ring-[#B7F000] transition"
       />
 
       {value && (
@@ -36,7 +36,7 @@ export default function SearchBar({
             onChange("");
             onClear?.();
           }}
-          className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-[#A1A1AA] hover:text-[#F8FAFC]"
+          className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-[#A3A3A3] hover:text-[#B7F000] transition"
           aria-label="Clear search"
         >
           <X size={16} />

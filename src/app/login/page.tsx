@@ -78,29 +78,29 @@ function LoginForm() {
   }
 
   return (
-    <div className="w-full max-w-md bg-[#171326] border border-[#302641] rounded-2xl p-6 sm:p-8 shadow-[0_0_40px_-15px_rgba(168,85,247,0.3)]">
+    <div className="w-full max-w-md bg-[#111111] border border-[#292929] rounded-2xl p-6 sm:p-8 ">
       <div className="text-center mb-6">
-        <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-[#1E1930] border border-[#302641] text-[#A855F7] mb-3 shadow-[0_0_20px_-5px_rgba(168,85,247,0.4)]">
+        <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-[#1A1A1A] border border-[#292929] text-[#B7F000] mb-3 ">
           <LogIn size={22} />
         </div>
-        <h1 className="text-2xl font-bold text-[#F8FAFC]">
-          Welcome back to <span className="text-[#A855F7]">Picksy</span>
+        <h1 className="text-2xl font-bold text-[#FFFFFF]">
+          Welcome back to <span className="text-[#B7F000]">Picksy</span>
         </h1>
-        <p className="text-sm text-[#A1A1AA] mt-1">
+        <p className="text-sm text-[#A3A3A3] mt-1">
           Log in to manage your listings, enquiries, and profile.
         </p>
       </div>
 
       {registered && !error && (
-        <div className="mb-4 flex items-start gap-2.5 bg-[#22C55E]/10 border border-[#22C55E]/40 text-[#86EFAC] text-sm px-4 py-3 rounded-xl">
-          <CheckCircle2 size={18} className="shrink-0 mt-0.5 text-[#22C55E]" />
+        <div className="mb-4 flex items-start gap-2.5 bg-[#B7F000]/10 border border-[#B7F000]/40 text-[#B7F000] text-sm px-4 py-3 rounded-xl">
+          <CheckCircle2 size={18} className="shrink-0 mt-0.5 text-[#B7F000]" />
           <span>Account created successfully! You can now log in.</span>
         </div>
       )}
 
       {reset && !error && (
-        <div className="mb-4 flex items-start gap-2.5 bg-[#22C55E]/10 border border-[#22C55E]/40 text-[#86EFAC] text-sm px-4 py-3 rounded-xl">
-          <CheckCircle2 size={18} className="shrink-0 mt-0.5 text-[#22C55E]" />
+        <div className="mb-4 flex items-start gap-2.5 bg-[#B7F000]/10 border border-[#B7F000]/40 text-[#B7F000] text-sm px-4 py-3 rounded-xl">
+          <CheckCircle2 size={18} className="shrink-0 mt-0.5 text-[#B7F000]" />
           <span>Password reset successfully! Log in with your new password.</span>
         </div>
       )}
@@ -116,14 +116,14 @@ function LoginForm() {
         <div>
           <label
             htmlFor="login-email"
-            className="block text-sm font-medium text-[#D8B4FE] mb-1.5"
+            className="block text-sm font-medium text-[#A3A3A3] mb-1.5"
           >
             Email Address
           </label>
           <div className="relative">
             <Mail
               size={16}
-              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#71717A]"
+              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#737373]"
             />
             <input
               id="login-email"
@@ -132,7 +132,7 @@ function LoginForm() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@college.edu"
-              className="w-full bg-[#100D1B] border border-[#302641] focus:border-[#A855F7] focus:outline-none rounded-xl pl-10 pr-4 py-2.5 text-sm text-[#F8FAFC] placeholder-[#71717A] transition"
+              className="w-full bg-[#0A0A0A] border border-[#292929] focus:border-[#B7F000] focus:outline-none rounded-xl pl-10 pr-4 py-2.5 text-sm text-[#FFFFFF] placeholder-[#737373] transition"
             />
           </div>
         </div>
@@ -141,13 +141,13 @@ function LoginForm() {
           <div className="flex items-center justify-between mb-1.5">
             <label
               htmlFor="login-password"
-              className="block text-sm font-medium text-[#D8B4FE]"
+              className="block text-sm font-medium text-[#A3A3A3]"
             >
               Password
             </label>
             <Link
               href="/forgot-password"
-              className="text-xs text-[#C084FC] hover:text-[#A855F7] transition"
+              className="text-xs text-[#B7F000] hover:text-[#B7F000] transition"
             >
               Forgot Password?
             </Link>
@@ -155,7 +155,7 @@ function LoginForm() {
           <div className="relative">
             <Lock
               size={16}
-              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#71717A]"
+              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#737373]"
             />
             <input
               id="login-password"
@@ -164,12 +164,12 @@ function LoginForm() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Enter your password"
-              className="w-full bg-[#100D1B] border border-[#302641] focus:border-[#A855F7] focus:outline-none rounded-xl pl-10 pr-10 py-2.5 text-sm text-[#F8FAFC] placeholder-[#71717A] transition"
+              className="w-full bg-[#0A0A0A] border border-[#292929] focus:border-[#B7F000] focus:outline-none rounded-xl pl-10 pr-10 py-2.5 text-sm text-[#FFFFFF] placeholder-[#737373] transition"
             />
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#71717A] hover:text-[#F8FAFC] transition"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#737373] hover:text-[#FFFFFF] transition"
               aria-label={showPassword ? "Hide password" : "Show password"}
             >
               {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
@@ -177,12 +177,12 @@ function LoginForm() {
           </div>
         </div>
 
-        <label className="flex items-center gap-2.5 text-sm text-[#A1A1AA] cursor-pointer select-none">
+        <label className="flex items-center gap-2.5 text-sm text-[#A3A3A3] cursor-pointer select-none">
           <input
             type="checkbox"
             checked={rememberMe}
             onChange={(e) => setRememberMe(e.target.checked)}
-            className="w-4 h-4 rounded border-[#302641] bg-[#100D1B] accent-[#A855F7]"
+            className="w-4 h-4 rounded border-[#292929] bg-[#0A0A0A] accent-[#B7F000]"
           />
           <span>Remember me for 30 days</span>
         </label>
@@ -190,7 +190,7 @@ function LoginForm() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full mt-2 flex items-center justify-center gap-2 bg-[#A855F7] hover:bg-[#9333EA] disabled:opacity-60 disabled:cursor-not-allowed text-[#F8FAFC] font-semibold py-2.5 px-4 rounded-xl transition shadow-[0_0_20px_-3px_rgba(168,85,247,0.5)] cursor-pointer"
+          className="w-full mt-2 flex items-center justify-center gap-2 bg-[#B7F000] hover:bg-[#A2D900] disabled:opacity-60 disabled:cursor-not-allowed text-[#000000] font-semibold py-2.5 px-4 rounded-xl transition  cursor-pointer"
         >
           {loading ? (
             <>
@@ -206,11 +206,11 @@ function LoginForm() {
         </button>
       </form>
 
-      <p className="text-center text-sm text-[#A1A1AA] mt-6">
+      <p className="text-center text-sm text-[#A3A3A3] mt-6">
         Don&apos;t have an account?{" "}
         <Link
           href="/signup"
-          className="text-[#C084FC] hover:text-[#A855F7] font-medium transition"
+          className="text-[#B7F000] hover:text-[#B7F000] font-medium transition"
         >
           Sign up
         </Link>
@@ -221,12 +221,12 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#090711] text-[#F8FAFC]">
+    <div className="min-h-screen flex flex-col bg-[#000000] text-[#FFFFFF]">
       <Navbar />
       <main className="flex-1 flex items-center justify-center px-4 py-12">
         <Suspense
           fallback={
-            <div className="w-full max-w-md bg-[#171326] border border-[#302641] rounded-2xl p-8 text-center text-[#A1A1AA]">
+            <div className="w-full max-w-md bg-[#111111] border border-[#292929] rounded-2xl p-8 text-center text-[#A3A3A3]">
               Loading login...
             </div>
           }

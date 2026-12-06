@@ -207,23 +207,23 @@ function ProductsContent() {
   }
 
   return (
-    <div className="min-h-screen bg-[#090711] text-[#F8FAFC] flex flex-col justify-between selection:bg-[#A855F7]/30 selection:text-white">
+    <div className="min-h-screen bg-[#000000] text-[#FFFFFF] flex flex-col justify-between selection:bg-[#B7F000]/30 selection:text-white">
       <div>
         <Navbar />
 
         {/* Page Banner */}
-        <section className="relative overflow-hidden bg-[#100D1B] border-b border-[#302641] px-5 py-12 text-center">
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[250px] bg-gradient-to-b from-[#A855F7]/15 to-transparent blur-3xl pointer-events-none -z-10" />
+        <section className="relative overflow-hidden bg-[#0A0A0A] border-b border-[#292929] px-5 py-12 text-center">
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[250px] bg-gradient-to-b from-[#B7F000]/15 to-transparent blur-3xl pointer-events-none -z-10" />
 
           <div className="max-w-4xl mx-auto relative z-10">
-            <div className="inline-flex items-center gap-1.5 bg-[#171326] border border-[#A855F7]/40 px-3.5 py-1 rounded-full text-xs font-semibold text-[#D8B4FE] mb-3">
-              <Sparkles size={13} className="text-[#A855F7]" />
+            <div className="inline-flex items-center gap-1.5 bg-[#111111] border border-[#B7F000]/40 px-3.5 py-1 rounded-full text-xs font-semibold text-[#A3A3A3] mb-3">
+              <Sparkles size={13} className="text-[#B7F000]" />
               <span>Campus Directory</span>
             </div>
-            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#F8FAFC]">
+            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#FFFFFF]">
               Campus Marketplace
             </h1>
-            <p className="text-[#A1A1AA] mt-2 text-sm sm:text-base max-w-xl mx-auto">
+            <p className="text-[#A3A3A3] mt-2 text-sm sm:text-base max-w-xl mx-auto">
               Browse, filter, and discover books, equipment, and accessories sold by fellow students.
             </p>
           </div>
@@ -243,28 +243,28 @@ function ProductsContent() {
 
             <button
               onClick={() => setShowFiltersMobile(!showFiltersMobile)}
-              className="sm:hidden w-full flex items-center justify-center gap-2 bg-[#171326] border border-[#302641] py-3 rounded-xl font-semibold text-[#F8FAFC] shadow-sm hover:border-[#A855F7] transition"
+              className="sm:hidden w-full flex items-center justify-center gap-2 bg-[#111111] border border-[#292929] py-3 rounded-xl font-semibold text-[#FFFFFF] shadow-sm hover:border-[#B7F000] transition"
             >
-              <SlidersHorizontal size={18} className="text-[#A855F7]" />
+              <SlidersHorizontal size={18} className="text-[#B7F000]" />
               {showFiltersMobile ? "Hide Filters" : "Filter Products"}
             </button>
           </div>
 
           {/* Filter Panel */}
           <div
-            className={`bg-[#171326] rounded-2xl border border-[#302641] p-5 mb-8 shadow-lg ${
+            className={`bg-[#111111] rounded-2xl border border-[#292929] p-5 mb-8 shadow-lg ${
               showFiltersMobile ? "block" : "hidden sm:block"
             }`}
           >
-            <div className="flex flex-wrap justify-between items-center gap-3 pb-4 mb-5 border-b border-[#302641]">
-              <div className="flex items-center gap-2 text-[#F8FAFC] font-bold">
-                <Filter size={18} className="text-[#A855F7]" />
+            <div className="flex flex-wrap justify-between items-center gap-3 pb-4 mb-5 border-b border-[#292929]">
+              <div className="flex items-center gap-2 text-[#FFFFFF] font-bold">
+                <Filter size={18} className="text-[#B7F000]" />
                 <span>Filters & Sorting</span>
               </div>
 
               <button
                 onClick={resetFilters}
-                className="inline-flex items-center gap-1.5 text-xs text-[#C084FC] hover:text-white font-semibold transition"
+                className="inline-flex items-center gap-1.5 text-xs text-[#B7F000] hover:text-white font-semibold transition"
               >
                 <RotateCcw size={14} />
                 Reset All Filters
@@ -274,16 +274,16 @@ function ProductsContent() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {/* Category */}
               <div>
-                <label className="block text-xs font-semibold text-[#A1A1AA] mb-1.5">
+                <label className="block text-xs font-semibold text-[#A3A3A3] mb-1.5">
                   Category
                 </label>
                 <select
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
-                  className="w-full border border-[#302641] rounded-xl p-2.5 text-sm bg-[#100D1B] text-[#F8FAFC] focus:outline-none focus:border-[#A855F7] focus:ring-1 focus:ring-[#A855F7] transition"
+                  className="w-full border border-[#292929] rounded-xl p-2.5 text-sm bg-[#0A0A0A] text-[#FFFFFF] focus:outline-none focus:border-[#B7F000] focus:ring-1 focus:ring-[#B7F000] transition"
                 >
                   {categories.map((item) => (
-                    <option key={item} value={item} className="bg-[#100D1B] text-[#F8FAFC]">
+                    <option key={item} value={item} className="bg-[#0A0A0A] text-[#FFFFFF]">
                       {item}
                     </option>
                   ))}
@@ -292,16 +292,16 @@ function ProductsContent() {
 
               {/* Listing Type */}
               <div>
-                <label className="block text-xs font-semibold text-[#A1A1AA] mb-1.5">
+                <label className="block text-xs font-semibold text-[#A3A3A3] mb-1.5">
                   Listing Type
                 </label>
                 <select
                   value={listingType}
                   onChange={(e) => setListingType(e.target.value)}
-                  className="w-full border border-[#302641] rounded-xl p-2.5 text-sm bg-[#100D1B] text-[#F8FAFC] focus:outline-none focus:border-[#A855F7] focus:ring-1 focus:ring-[#A855F7] transition"
+                  className="w-full border border-[#292929] rounded-xl p-2.5 text-sm bg-[#0A0A0A] text-[#FFFFFF] focus:outline-none focus:border-[#B7F000] focus:ring-1 focus:ring-[#B7F000] transition"
                 >
                   {listingTypes.map((item) => (
-                    <option key={item} value={item} className="bg-[#100D1B] text-[#F8FAFC]">
+                    <option key={item} value={item} className="bg-[#0A0A0A] text-[#FFFFFF]">
                       {item}
                     </option>
                   ))}
@@ -310,16 +310,16 @@ function ProductsContent() {
 
               {/* Condition */}
               <div>
-                <label className="block text-xs font-semibold text-[#A1A1AA] mb-1.5">
+                <label className="block text-xs font-semibold text-[#A3A3A3] mb-1.5">
                   Condition
                 </label>
                 <select
                   value={condition}
                   onChange={(e) => setCondition(e.target.value)}
-                  className="w-full border border-[#302641] rounded-xl p-2.5 text-sm bg-[#100D1B] text-[#F8FAFC] focus:outline-none focus:border-[#A855F7] focus:ring-1 focus:ring-[#A855F7] transition"
+                  className="w-full border border-[#292929] rounded-xl p-2.5 text-sm bg-[#0A0A0A] text-[#FFFFFF] focus:outline-none focus:border-[#B7F000] focus:ring-1 focus:ring-[#B7F000] transition"
                 >
                   {conditions.map((item) => (
-                    <option key={item} value={item} className="bg-[#100D1B] text-[#F8FAFC]">
+                    <option key={item} value={item} className="bg-[#0A0A0A] text-[#FFFFFF]">
                       {item}
                     </option>
                   ))}
@@ -328,26 +328,26 @@ function ProductsContent() {
 
               {/* Sorting */}
               <div>
-                <label className="block text-xs font-semibold text-[#A1A1AA] mb-1.5">
+                <label className="block text-xs font-semibold text-[#A3A3A3] mb-1.5">
                   Sort By
                 </label>
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value)}
-                  className="w-full border border-[#302641] rounded-xl p-2.5 text-sm bg-[#100D1B] text-[#F8FAFC] focus:outline-none focus:border-[#A855F7] focus:ring-1 focus:ring-[#A855F7] transition"
+                  className="w-full border border-[#292929] rounded-xl p-2.5 text-sm bg-[#0A0A0A] text-[#FFFFFF] focus:outline-none focus:border-[#B7F000] focus:ring-1 focus:ring-[#B7F000] transition"
                 >
-                  <option value="newest" className="bg-[#100D1B] text-[#F8FAFC]">Newest First</option>
-                  <option value="relevance" className="bg-[#100D1B] text-[#F8FAFC]">Most Relevant</option>
-                  <option value="lowToHigh" className="bg-[#100D1B] text-[#F8FAFC]">Price: Low to High</option>
-                  <option value="highToLow" className="bg-[#100D1B] text-[#F8FAFC]">Price: High to Low</option>
+                  <option value="newest" className="bg-[#0A0A0A] text-[#FFFFFF]">Newest First</option>
+                  <option value="relevance" className="bg-[#0A0A0A] text-[#FFFFFF]">Most Relevant</option>
+                  <option value="lowToHigh" className="bg-[#0A0A0A] text-[#FFFFFF]">Price: Low to High</option>
+                  <option value="highToLow" className="bg-[#0A0A0A] text-[#FFFFFF]">Price: High to Low</option>
                 </select>
               </div>
             </div>
 
             {/* Price Range & Hide Sold */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4 pt-4 border-t border-[#302641] items-end">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4 pt-4 border-t border-[#292929] items-end">
               <div>
-                <label className="block text-xs font-semibold text-[#A1A1AA] mb-1.5">
+                <label className="block text-xs font-semibold text-[#A3A3A3] mb-1.5">
                   Min Price (₹)
                 </label>
                 <input
@@ -356,12 +356,12 @@ function ProductsContent() {
                   placeholder="Min ₹"
                   value={minPrice}
                   onChange={(e) => setMinPrice(e.target.value)}
-                  className="w-full border border-[#302641] rounded-xl p-2.5 text-sm bg-[#100D1B] text-[#F8FAFC] placeholder-[#71717A] focus:outline-none focus:border-[#A855F7] focus:ring-1 focus:ring-[#A855F7] transition"
+                  className="w-full border border-[#292929] rounded-xl p-2.5 text-sm bg-[#0A0A0A] text-[#FFFFFF] placeholder-[#737373] focus:outline-none focus:border-[#B7F000] focus:ring-1 focus:ring-[#B7F000] transition"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#A1A1AA] mb-1.5">
+                <label className="block text-xs font-semibold text-[#A3A3A3] mb-1.5">
                   Max Price (₹)
                 </label>
                 <input
@@ -370,7 +370,7 @@ function ProductsContent() {
                   placeholder="Max ₹"
                   value={maxPrice}
                   onChange={(e) => setMaxPrice(e.target.value)}
-                  className="w-full border border-[#302641] rounded-xl p-2.5 text-sm bg-[#100D1B] text-[#F8FAFC] placeholder-[#71717A] focus:outline-none focus:border-[#A855F7] focus:ring-1 focus:ring-[#A855F7] transition"
+                  className="w-full border border-[#292929] rounded-xl p-2.5 text-sm bg-[#0A0A0A] text-[#FFFFFF] placeholder-[#737373] focus:outline-none focus:border-[#B7F000] focus:ring-1 focus:ring-[#B7F000] transition"
                 />
               </div>
 
@@ -380,9 +380,9 @@ function ProductsContent() {
                     type="checkbox"
                     checked={hideSold}
                     onChange={(e) => setHideSold(e.target.checked)}
-                    className="w-4 h-4 rounded-md accent-[#A855F7] bg-[#100D1B] border-[#302641] cursor-pointer"
+                    className="w-4 h-4 rounded-md accent-[#B7F000] bg-[#0A0A0A] border-[#292929] cursor-pointer"
                   />
-                  <span className="text-xs font-medium text-[#A1A1AA] hover:text-[#F8FAFC] transition">
+                  <span className="text-xs font-medium text-[#A3A3A3] hover:text-[#FFFFFF] transition">
                     Hide sold listings
                   </span>
                 </label>
@@ -392,11 +392,11 @@ function ProductsContent() {
 
           {/* Results Summary Bar */}
           <div className="flex justify-between items-center mb-6">
-            <h2 className="text-xl font-bold text-[#F8FAFC]">
+            <h2 className="text-xl font-bold text-[#FFFFFF]">
               {category === "All" ? "All Marketplace Products" : `${category} Listings`}
             </h2>
 
-            <span className="text-xs font-medium text-[#D8B4FE] bg-[#1E1930] border border-[#302641] px-3 py-1 rounded-full">
+            <span className="text-xs font-medium text-[#A3A3A3] bg-[#1A1A1A] border border-[#292929] px-3 py-1 rounded-full">
               Showing {filteredProducts.length} product(s)
             </span>
           </div>
@@ -414,12 +414,12 @@ function ProductsContent() {
               {[1, 2, 3, 4, 5, 6].map((i) => (
                 <div
                   key={i}
-                  className="bg-[#171326] rounded-2xl p-5 border border-[#302641] animate-pulse space-y-4"
+                  className="bg-[#111111] rounded-2xl p-5 border border-[#292929] animate-pulse space-y-4"
                 >
-                  <div className="h-44 bg-[#1E1930] rounded-xl" />
-                  <div className="h-5 bg-[#1E1930] rounded w-3/4" />
-                  <div className="h-4 bg-[#1E1930] rounded w-1/2" />
-                  <div className="h-6 bg-[#1E1930] rounded w-1/3" />
+                  <div className="h-44 bg-[#1A1A1A] rounded-xl" />
+                  <div className="h-5 bg-[#1A1A1A] rounded w-3/4" />
+                  <div className="h-4 bg-[#1A1A1A] rounded w-1/2" />
+                  <div className="h-6 bg-[#1A1A1A] rounded w-1/3" />
                 </div>
               ))}
             </div>
@@ -436,20 +436,20 @@ function ProductsContent() {
               ))}
             </div>
           ) : (
-            <div className="bg-[#171326] rounded-2xl p-12 text-center border border-[#302641] max-w-lg mx-auto shadow-lg">
+            <div className="bg-[#111111] rounded-2xl p-12 text-center border border-[#292929] max-w-lg mx-auto shadow-lg">
               <p className="text-6xl mb-4">🔍</p>
 
-              <h3 className="text-xl font-bold text-[#F8FAFC]">
+              <h3 className="text-xl font-bold text-[#FFFFFF]">
                 No Matching Products Found
               </h3>
 
-              <p className="text-[#A1A1AA] text-sm mt-2">
+              <p className="text-[#A3A3A3] text-sm mt-2">
                 We couldn&apos;t find any items matching your active search terms or filters.
               </p>
 
               <button
                 onClick={resetFilters}
-                className="mt-6 bg-[#A855F7] hover:bg-[#9333EA] text-white font-semibold px-6 py-2.5 rounded-xl transition shadow-md shadow-purple-900/30 text-sm"
+                className="mt-6 bg-[#B7F000] hover:bg-[#A2D900] text-[#000000] font-semibold px-6 py-2.5 rounded-xl transition shadow-md  text-sm"
               >
                 Clear All Filters
               </button>
@@ -467,8 +467,8 @@ export default function ProductsPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#090711] flex items-center justify-center">
-          <p className="text-[#A855F7] font-semibold">Loading marketplace...</p>
+        <div className="min-h-screen bg-[#000000] flex items-center justify-center">
+          <p className="text-[#B7F000] font-semibold">Loading marketplace...</p>
         </div>
       }
     >

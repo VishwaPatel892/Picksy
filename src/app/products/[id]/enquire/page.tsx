@@ -120,14 +120,14 @@ function EnquireProductContent() {
   }
 
   return (
-    <div className="min-h-screen bg-[#090711] text-[#F8FAFC] flex flex-col justify-between selection:bg-[#A855F7]/30 selection:text-white">
+    <div className="min-h-screen bg-[#000000] text-[#FFFFFF] flex flex-col justify-between selection:bg-[#B7F000]/30 selection:text-white">
       <div>
         <Navbar />
 
         <main className="max-w-2xl mx-auto px-4 sm:px-6 py-10">
           <Link
             href={`/products/${productId}`}
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#D8B4FE] hover:text-white mb-6 transition"
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#A3A3A3] hover:text-white mb-6 transition"
           >
             <ArrowLeft size={16} />
             Back to Product
@@ -135,8 +135,8 @@ function EnquireProductContent() {
 
           {/* Product Preview Card */}
           {product && (
-            <div className="bg-[#171326] rounded-2xl p-4 sm:p-5 border border-[#302641] shadow-sm mb-6 flex items-center gap-4">
-              <div className="w-16 h-16 rounded-xl bg-[#100D1B] border border-[#302641] flex items-center justify-center overflow-hidden shrink-0">
+            <div className="bg-[#111111] rounded-2xl p-4 sm:p-5 border border-[#292929] shadow-sm mb-6 flex items-center gap-4">
+              <div className="w-16 h-16 rounded-xl bg-[#0A0A0A] border border-[#292929] flex items-center justify-center overflow-hidden shrink-0">
                 {product.image ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
@@ -150,19 +150,19 @@ function EnquireProductContent() {
               </div>
 
               <div className="flex-1 min-w-0">
-                <span className="text-[11px] font-semibold bg-[#1E1930] text-[#D8B4FE] border border-[#302641] px-2 py-0.5 rounded-full">
+                <span className="text-[11px] font-semibold bg-[#1A1A1A] text-[#A3A3A3] border border-[#292929] px-2 py-0.5 rounded-full">
                   {product.category}
                 </span>
-                <h2 className="text-base font-bold text-[#F8FAFC] truncate mt-1">
+                <h2 className="text-base font-bold text-[#FFFFFF] truncate mt-1">
                   {product.name}
                 </h2>
-                <p className="text-xs text-[#A1A1AA]">
-                  Seller: <span className="font-medium text-[#F8FAFC]">{product.seller}</span>
+                <p className="text-xs text-[#A3A3A3]">
+                  Seller: <span className="font-medium text-[#FFFFFF]">{product.seller}</span>
                 </p>
               </div>
 
               <div className="text-right">
-                <p className="text-lg font-black text-[#C084FC]">
+                <p className="text-lg font-black text-[#B7F000]">
                   {product.listingType === "Free"
                     ? "FREE"
                     : product.listingType === "Exchange"
@@ -174,46 +174,46 @@ function EnquireProductContent() {
           )}
 
           {submitted ? (
-            <div className="bg-[#171326] rounded-3xl p-8 sm:p-10 border border-[#302641] text-center shadow-xl">
+            <div className="bg-[#111111] rounded-3xl p-8 sm:p-10 border border-[#292929] text-center shadow-xl">
               <div className="bg-emerald-950/60 text-emerald-300 border border-emerald-500/40 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-5 shadow-sm">
                 <CheckCircle2 size={36} />
               </div>
 
-              <h2 className="text-2xl font-bold text-[#F8FAFC]">
+              <h2 className="text-2xl font-bold text-[#FFFFFF]">
                 Enquiry Sent Successfully!
               </h2>
 
-              <p className="text-[#A1A1AA] text-sm mt-3 max-w-md mx-auto leading-relaxed">
+              <p className="text-[#A3A3A3] text-sm mt-3 max-w-md mx-auto leading-relaxed">
                 The seller has been notified with your message and contact details. You can track this conversation in the Enquiries page.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-3 justify-center mt-8">
                 <Link
                   href="/enquiries"
-                  className="bg-[#A855F7] hover:bg-[#9333EA] text-white font-semibold px-6 py-3 rounded-xl transition shadow-md shadow-purple-900/30 text-sm"
+                  className="bg-[#B7F000] hover:bg-[#A2D900] text-[#000000] font-semibold px-6 py-3 rounded-xl transition shadow-md  text-sm"
                 >
                   View My Enquiries
                 </Link>
 
                 <Link
                   href="/products"
-                  className="bg-[#100D1B] hover:bg-[#1E1930] border border-[#302641] text-[#D8B4FE] font-semibold px-6 py-3 rounded-xl transition text-sm"
+                  className="bg-[#0A0A0A] hover:bg-[#1A1A1A] border border-[#292929] text-[#A3A3A3] font-semibold px-6 py-3 rounded-xl transition text-sm"
                 >
                   Continue Browsing
                 </Link>
               </div>
             </div>
           ) : (
-            <div className="bg-[#171326] rounded-3xl p-6 sm:p-8 border border-[#302641] shadow-xl">
+            <div className="bg-[#111111] rounded-3xl p-6 sm:p-8 border border-[#292929] shadow-xl">
               <div className="flex items-center gap-2 mb-2">
-                <div className="p-2 bg-[#1E1930] text-[#A855F7] border border-[#302641] rounded-xl">
+                <div className="p-2 bg-[#1A1A1A] text-[#B7F000] border border-[#292929] rounded-xl">
                   <Sparkles size={20} />
                 </div>
                 <div>
-                  <h1 className="text-2xl font-bold text-[#F8FAFC]">
+                  <h1 className="text-2xl font-bold text-[#FFFFFF]">
                     Send an Enquiry
                   </h1>
-                  <p className="text-xs sm:text-sm text-[#A1A1AA]">
+                  <p className="text-xs sm:text-sm text-[#A3A3A3]">
                     Connect directly with the student selling this item.
                   </p>
                 </div>
@@ -228,7 +228,7 @@ function EnquireProductContent() {
 
               <form onSubmit={handleSubmit} className="space-y-4 mt-6">
                 <div>
-                  <label className="block text-xs font-semibold text-[#A1A1AA] mb-1.5">
+                  <label className="block text-xs font-semibold text-[#A3A3A3] mb-1.5">
                     Your Name *
                   </label>
                   <input
@@ -237,12 +237,12 @@ function EnquireProductContent() {
                     onChange={(e) => setBuyerName(e.target.value)}
                     placeholder="e.g. John Doe"
                     required
-                    className="w-full bg-[#100D1B] border border-[#302641] rounded-xl p-3 text-sm text-[#F8FAFC] placeholder-[#71717A] focus:outline-none focus:border-[#A855F7]"
+                    className="w-full bg-[#0A0A0A] border border-[#292929] rounded-xl p-3 text-sm text-[#FFFFFF] placeholder-[#737373] focus:outline-none focus:border-[#B7F000]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#A1A1AA] mb-1.5">
+                  <label className="block text-xs font-semibold text-[#A3A3A3] mb-1.5">
                     Your Phone / WhatsApp Number *
                   </label>
                   <input
@@ -251,15 +251,15 @@ function EnquireProductContent() {
                     onChange={(e) => setBuyerPhone(e.target.value)}
                     placeholder="e.g. 9876543210"
                     required
-                    className="w-full bg-[#100D1B] border border-[#302641] rounded-xl p-3 text-sm text-[#F8FAFC] placeholder-[#71717A] focus:outline-none focus:border-[#A855F7]"
+                    className="w-full bg-[#0A0A0A] border border-[#292929] rounded-xl p-3 text-sm text-[#FFFFFF] placeholder-[#737373] focus:outline-none focus:border-[#B7F000]"
                   />
-                  <p className="text-[11px] text-[#71717A] mt-1">
+                  <p className="text-[11px] text-[#737373] mt-1">
                     The seller will use this number to contact you.
                   </p>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#A1A1AA] mb-1.5">
+                  <label className="block text-xs font-semibold text-[#A3A3A3] mb-1.5">
                     Offer Price (₹) - Optional
                   </label>
                   <input
@@ -272,15 +272,15 @@ function EnquireProductContent() {
                         ? `Suggested price: ₹${product.price}`
                         : "Enter your counter-offer"
                     }
-                    className="w-full bg-[#100D1B] border border-[#302641] rounded-xl p-3 text-sm text-[#F8FAFC] placeholder-[#71717A] focus:outline-none focus:border-[#A855F7]"
+                    className="w-full bg-[#0A0A0A] border border-[#292929] rounded-xl p-3 text-sm text-[#FFFFFF] placeholder-[#737373] focus:outline-none focus:border-[#B7F000]"
                   />
-                  <p className="text-[11px] text-[#71717A] mt-1">
+                  <p className="text-[11px] text-[#737373] mt-1">
                     Leave blank if you agree with the listed price.
                   </p>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#A1A1AA] mb-1.5">
+                  <label className="block text-xs font-semibold text-[#A3A3A3] mb-1.5">
                     Message to Seller *
                   </label>
                   <textarea
@@ -289,7 +289,7 @@ function EnquireProductContent() {
                     rows={4}
                     placeholder="Hi! I am interested in this item. When and where can we meet on campus?"
                     required
-                    className="w-full bg-[#100D1B] border border-[#302641] rounded-xl p-3 text-sm text-[#F8FAFC] placeholder-[#71717A] focus:outline-none focus:border-[#A855F7]"
+                    className="w-full bg-[#0A0A0A] border border-[#292929] rounded-xl p-3 text-sm text-[#FFFFFF] placeholder-[#737373] focus:outline-none focus:border-[#B7F000]"
                   />
                 </div>
 
@@ -297,7 +297,7 @@ function EnquireProductContent() {
                   <button
                     type="submit"
                     disabled={loading || productLoading}
-                    className="w-full flex items-center justify-center gap-2 bg-[#A855F7] hover:bg-[#9333EA] text-white font-bold py-3.5 rounded-xl transition disabled:opacity-50 text-sm shadow-md shadow-purple-900/30"
+                    className="w-full flex items-center justify-center gap-2 bg-[#B7F000] hover:bg-[#A2D900] text-[#000000] font-bold py-3.5 rounded-xl transition disabled:opacity-50 text-sm shadow-md "
                   >
                     <Send size={16} />
                     {loading ? "Sending Enquiry..." : "Send Enquiry to Seller"}
@@ -306,7 +306,7 @@ function EnquireProductContent() {
                   <button
                     type="button"
                     onClick={() => router.back()}
-                    className="w-full text-center text-xs text-[#71717A] hover:text-[#A1A1AA] py-3 mt-2 transition"
+                    className="w-full text-center text-xs text-[#737373] hover:text-[#A3A3A3] py-3 mt-2 transition"
                   >
                     Cancel and go back
                   </button>
@@ -326,8 +326,8 @@ export default function EnquirePage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#090711] flex items-center justify-center">
-          <p className="text-[#A855F7] font-semibold">Loading enquiry form...</p>
+        <div className="min-h-screen bg-[#000000] flex items-center justify-center">
+          <p className="text-[#B7F000] font-semibold">Loading enquiry form...</p>
         </div>
       }
     >

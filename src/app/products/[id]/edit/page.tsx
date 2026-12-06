@@ -188,11 +188,11 @@ function EditProductContent() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#090711] flex flex-col justify-between">
+      <div className="min-h-screen bg-[#000000] flex flex-col justify-between">
         <Navbar />
         <div className="max-w-xl mx-auto px-6 py-20 text-center">
-          <div className="inline-block animate-spin rounded-full h-8 w-8 border-4 border-[#A855F7] border-t-transparent mb-3" />
-          <p className="text-[#A1A1AA] text-sm">Loading product for editing...</p>
+          <div className="inline-block animate-spin rounded-full h-8 w-8 border-4 border-[#B7F000] border-t-transparent mb-3" />
+          <p className="text-[#A3A3A3] text-sm">Loading product for editing...</p>
         </div>
         <Footer />
       </div>
@@ -200,29 +200,29 @@ function EditProductContent() {
   }
 
   return (
-    <div className="min-h-screen bg-[#090711] text-[#F8FAFC] flex flex-col justify-between selection:bg-[#A855F7]/30 selection:text-white">
+    <div className="min-h-screen bg-[#000000] text-[#FFFFFF] flex flex-col justify-between selection:bg-[#B7F000]/30 selection:text-white">
       <div>
         <Navbar />
 
         <main className="max-w-2xl mx-auto px-4 sm:px-6 py-10">
           <Link
             href={`/products/${id}`}
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#D8B4FE] hover:text-white mb-6 transition"
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#A3A3A3] hover:text-white mb-6 transition"
           >
             <ArrowLeft size={16} />
             Back to Details
           </Link>
 
-          <div className="bg-[#171326] rounded-3xl p-6 sm:p-8 border border-[#302641] shadow-xl">
+          <div className="bg-[#111111] rounded-3xl p-6 sm:p-8 border border-[#292929] shadow-xl">
             <div className="flex items-center gap-2 mb-2">
-              <div className="p-2 bg-[#1E1930] text-[#A855F7] border border-[#302641] rounded-xl">
+              <div className="p-2 bg-[#1A1A1A] text-[#B7F000] border border-[#292929] rounded-xl">
                 <Sparkles size={20} />
               </div>
               <div>
-                <h1 className="text-2xl font-bold text-[#F8FAFC]">
+                <h1 className="text-2xl font-bold text-[#FFFFFF]">
                   Edit Product Listing
                 </h1>
-                <p className="text-xs sm:text-sm text-[#A1A1AA]">
+                <p className="text-xs sm:text-sm text-[#A3A3A3]">
                   Update information, change availability status, or upload a new photo.
                 </p>
               </div>
@@ -245,7 +245,7 @@ function EditProductContent() {
             <form onSubmit={handleSubmit} className="space-y-5 mt-6">
               {/* Product Name */}
               <div>
-                <label className="block text-xs font-semibold text-[#A1A1AA] mb-1.5">
+                <label className="block text-xs font-semibold text-[#A3A3A3] mb-1.5">
                   Product Name *
                 </label>
                 <input
@@ -254,14 +254,14 @@ function EditProductContent() {
                   value={form.name}
                   onChange={handleChange}
                   required
-                  className="w-full bg-[#100D1B] border border-[#302641] rounded-xl p-3 text-sm text-[#F8FAFC] placeholder-[#71717A] focus:outline-none focus:border-[#A855F7]"
+                  className="w-full bg-[#0A0A0A] border border-[#292929] rounded-xl p-3 text-sm text-[#FFFFFF] placeholder-[#737373] focus:outline-none focus:border-[#B7F000]"
                 />
               </div>
 
               {/* Listing Type & Status */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-[#A1A1AA] mb-1.5">
+                  <label className="block text-xs font-semibold text-[#A3A3A3] mb-1.5">
                     Listing Type
                   </label>
                   <select
@@ -273,34 +273,34 @@ function EditProductContent() {
                         setForm((prev) => ({ ...prev, listingType: "Free", price: "0" }));
                       }
                     }}
-                    className="w-full bg-[#100D1B] border border-[#302641] rounded-xl p-3 text-sm text-[#F8FAFC] focus:outline-none focus:border-[#A855F7]"
+                    className="w-full bg-[#0A0A0A] border border-[#292929] rounded-xl p-3 text-sm text-[#FFFFFF] focus:outline-none focus:border-[#B7F000]"
                   >
-                    <option value="For Sale" className="bg-[#100D1B] text-[#F8FAFC]">For Sale</option>
-                    <option value="Free" className="bg-[#100D1B] text-[#F8FAFC]">Free</option>
-                    <option value="Exchange" className="bg-[#100D1B] text-[#F8FAFC]">Exchange</option>
+                    <option value="For Sale" className="bg-[#0A0A0A] text-[#FFFFFF]">For Sale</option>
+                    <option value="Free" className="bg-[#0A0A0A] text-[#FFFFFF]">Free</option>
+                    <option value="Exchange" className="bg-[#0A0A0A] text-[#FFFFFF]">Exchange</option>
                   </select>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#A1A1AA] mb-1.5">
+                  <label className="block text-xs font-semibold text-[#A3A3A3] mb-1.5">
                     Status
                   </label>
                   <select
                     name="status"
                     value={form.status}
                     onChange={handleChange}
-                    className="w-full bg-[#100D1B] border border-[#302641] rounded-xl p-3 text-sm text-[#F8FAFC] focus:outline-none focus:border-[#A855F7]"
+                    className="w-full bg-[#0A0A0A] border border-[#292929] rounded-xl p-3 text-sm text-[#FFFFFF] focus:outline-none focus:border-[#B7F000]"
                   >
-                    <option value="Available" className="bg-[#100D1B] text-[#F8FAFC]">Available</option>
-                    <option value="Reserved" className="bg-[#100D1B] text-[#F8FAFC]">Reserved</option>
-                    <option value="Sold" className="bg-[#100D1B] text-[#F8FAFC]">Sold</option>
+                    <option value="Available" className="bg-[#0A0A0A] text-[#FFFFFF]">Available</option>
+                    <option value="Reserved" className="bg-[#0A0A0A] text-[#FFFFFF]">Reserved</option>
+                    <option value="Sold" className="bg-[#0A0A0A] text-[#FFFFFF]">Sold</option>
                   </select>
                 </div>
               </div>
 
               {/* Price */}
               <div>
-                <label className="block text-xs font-semibold text-[#A1A1AA] mb-1.5">
+                <label className="block text-xs font-semibold text-[#A3A3A3] mb-1.5">
                   Price (₹) {form.listingType === "Free" && "(Free item)"}
                 </label>
                 <input
@@ -311,54 +311,54 @@ function EditProductContent() {
                   onChange={handleChange}
                   disabled={form.listingType === "Free"}
                   required={form.listingType === "For Sale"}
-                  className="w-full bg-[#100D1B] border border-[#302641] rounded-xl p-3 text-sm text-[#F8FAFC] placeholder-[#71717A] disabled:opacity-50 focus:outline-none focus:border-[#A855F7]"
+                  className="w-full bg-[#0A0A0A] border border-[#292929] rounded-xl p-3 text-sm text-[#FFFFFF] placeholder-[#737373] disabled:opacity-50 focus:outline-none focus:border-[#B7F000]"
                 />
               </div>
 
               {/* Category & Condition */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-[#A1A1AA] mb-1.5">
+                  <label className="block text-xs font-semibold text-[#A3A3A3] mb-1.5">
                     Category
                   </label>
                   <select
                     name="category"
                     value={form.category}
                     onChange={handleChange}
-                    className="w-full bg-[#100D1B] border border-[#302641] rounded-xl p-3 text-sm text-[#F8FAFC] focus:outline-none focus:border-[#A855F7]"
+                    className="w-full bg-[#0A0A0A] border border-[#292929] rounded-xl p-3 text-sm text-[#FFFFFF] focus:outline-none focus:border-[#B7F000]"
                   >
-                    <option value="Books & Study Materials" className="bg-[#100D1B] text-[#F8FAFC]">Books & Study Materials</option>
-                    <option value="Electronics" className="bg-[#100D1B] text-[#F8FAFC]">Electronics</option>
-                    <option value="Furniture" className="bg-[#100D1B] text-[#F8FAFC]">Furniture</option>
-                    <option value="Stationery" className="bg-[#100D1B] text-[#F8FAFC]">Stationery</option>
-                    <option value="Accessories" className="bg-[#100D1B] text-[#F8FAFC]">Accessories</option>
-                    <option value="Sports Equipment" className="bg-[#100D1B] text-[#F8FAFC]">Sports Equipment</option>
-                    <option value="Others" className="bg-[#100D1B] text-[#F8FAFC]">Others</option>
+                    <option value="Books & Study Materials" className="bg-[#0A0A0A] text-[#FFFFFF]">Books & Study Materials</option>
+                    <option value="Electronics" className="bg-[#0A0A0A] text-[#FFFFFF]">Electronics</option>
+                    <option value="Furniture" className="bg-[#0A0A0A] text-[#FFFFFF]">Furniture</option>
+                    <option value="Stationery" className="bg-[#0A0A0A] text-[#FFFFFF]">Stationery</option>
+                    <option value="Accessories" className="bg-[#0A0A0A] text-[#FFFFFF]">Accessories</option>
+                    <option value="Sports Equipment" className="bg-[#0A0A0A] text-[#FFFFFF]">Sports Equipment</option>
+                    <option value="Others" className="bg-[#0A0A0A] text-[#FFFFFF]">Others</option>
                   </select>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#A1A1AA] mb-1.5">
+                  <label className="block text-xs font-semibold text-[#A3A3A3] mb-1.5">
                     Condition
                   </label>
                   <select
                     name="condition"
                     value={form.condition}
                     onChange={handleChange}
-                    className="w-full bg-[#100D1B] border border-[#302641] rounded-xl p-3 text-sm text-[#F8FAFC] focus:outline-none focus:border-[#A855F7]"
+                    className="w-full bg-[#0A0A0A] border border-[#292929] rounded-xl p-3 text-sm text-[#FFFFFF] focus:outline-none focus:border-[#B7F000]"
                   >
-                    <option value="New" className="bg-[#100D1B] text-[#F8FAFC]">New</option>
-                    <option value="Like New" className="bg-[#100D1B] text-[#F8FAFC]">Like New</option>
-                    <option value="Good" className="bg-[#100D1B] text-[#F8FAFC]">Good</option>
-                    <option value="Fair" className="bg-[#100D1B] text-[#F8FAFC]">Fair</option>
-                    <option value="Used" className="bg-[#100D1B] text-[#F8FAFC]">Used</option>
+                    <option value="New" className="bg-[#0A0A0A] text-[#FFFFFF]">New</option>
+                    <option value="Like New" className="bg-[#0A0A0A] text-[#FFFFFF]">Like New</option>
+                    <option value="Good" className="bg-[#0A0A0A] text-[#FFFFFF]">Good</option>
+                    <option value="Fair" className="bg-[#0A0A0A] text-[#FFFFFF]">Fair</option>
+                    <option value="Used" className="bg-[#0A0A0A] text-[#FFFFFF]">Used</option>
                   </select>
                 </div>
               </div>
 
               {/* Campus Location / Meeting Spot */}
               <div>
-                <label className="block text-xs font-semibold text-[#A1A1AA] mb-1.5">
+                <label className="block text-xs font-semibold text-[#A3A3A3] mb-1.5">
                   Campus Pickup Spot
                 </label>
                 <input
@@ -367,13 +367,13 @@ function EditProductContent() {
                   value={form.location}
                   onChange={handleChange}
                   placeholder="e.g. Central Library, Hostel 4 Gate, Nescafe Canteen"
-                  className="w-full bg-[#100D1B] border border-[#302641] rounded-xl p-3 text-sm text-[#F8FAFC] placeholder-[#71717A] focus:outline-none focus:border-[#A855F7]"
+                  className="w-full bg-[#0A0A0A] border border-[#292929] rounded-xl p-3 text-sm text-[#FFFFFF] placeholder-[#737373] focus:outline-none focus:border-[#B7F000]"
                 />
               </div>
 
               {/* Image Upload / Emoji */}
               <div>
-                <label className="block text-xs font-semibold text-[#A1A1AA] mb-1.5">
+                <label className="block text-xs font-semibold text-[#A3A3A3] mb-1.5">
                   Product Image
                 </label>
                 <div className="flex items-center gap-4">
@@ -388,9 +388,9 @@ function EditProductContent() {
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
                     disabled={uploading}
-                    className="inline-flex items-center gap-2 bg-[#1E1930] hover:bg-[#251f3d] border border-[#302641] hover:border-[#A855F7] px-4 py-2.5 rounded-xl text-xs font-semibold text-[#D8B4FE] transition"
+                    className="inline-flex items-center gap-2 bg-[#1A1A1A] hover:bg-[#251f3d] border border-[#292929] hover:border-[#B7F000] px-4 py-2.5 rounded-xl text-xs font-semibold text-[#A3A3A3] transition"
                   >
-                    <Upload size={16} className="text-[#A855F7]" />
+                    <Upload size={16} className="text-[#B7F000]" />
                     {uploading ? "Uploading..." : form.image ? "Change Photo" : "Upload Photo"}
                   </button>
 
@@ -402,7 +402,7 @@ function EditProductContent() {
                 </div>
 
                 {form.image && (
-                  <div className="mt-3 relative w-24 h-24 rounded-xl overflow-hidden border border-[#302641]">
+                  <div className="mt-3 relative w-24 h-24 rounded-xl overflow-hidden border border-[#292929]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={form.image}
@@ -422,7 +422,7 @@ function EditProductContent() {
 
               {/* Emoji Fallback */}
               <div>
-                <label className="block text-xs font-semibold text-[#A1A1AA] mb-1.5">
+                <label className="block text-xs font-semibold text-[#A3A3A3] mb-1.5">
                   Product Emoji (Fallback icon)
                 </label>
                 <input
@@ -430,13 +430,13 @@ function EditProductContent() {
                   type="text"
                   value={form.emoji}
                   onChange={handleChange}
-                  className="w-full bg-[#100D1B] border border-[#302641] rounded-xl p-3 text-sm text-[#F8FAFC] placeholder-[#71717A] focus:outline-none focus:border-[#A855F7]"
+                  className="w-full bg-[#0A0A0A] border border-[#292929] rounded-xl p-3 text-sm text-[#FFFFFF] placeholder-[#737373] focus:outline-none focus:border-[#B7F000]"
                 />
               </div>
 
               {/* Description */}
               <div>
-                <label className="block text-xs font-semibold text-[#A1A1AA] mb-1.5">
+                <label className="block text-xs font-semibold text-[#A3A3A3] mb-1.5">
                   Description *
                 </label>
                 <textarea
@@ -445,14 +445,14 @@ function EditProductContent() {
                   onChange={handleChange}
                   rows={4}
                   required
-                  className="w-full bg-[#100D1B] border border-[#302641] rounded-xl p-3 text-sm text-[#F8FAFC] placeholder-[#71717A] focus:outline-none focus:border-[#A855F7]"
+                  className="w-full bg-[#0A0A0A] border border-[#292929] rounded-xl p-3 text-sm text-[#FFFFFF] placeholder-[#737373] focus:outline-none focus:border-[#B7F000]"
                 />
               </div>
 
               {/* Seller Name & Phone */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-[#A1A1AA] mb-1.5">
+                  <label className="block text-xs font-semibold text-[#A3A3A3] mb-1.5">
                     Seller Name *
                   </label>
                   <input
@@ -461,12 +461,12 @@ function EditProductContent() {
                     value={form.seller}
                     onChange={handleChange}
                     required
-                    className="w-full bg-[#100D1B] border border-[#302641] rounded-xl p-3 text-sm text-[#F8FAFC] placeholder-[#71717A] focus:outline-none focus:border-[#A855F7]"
+                    className="w-full bg-[#0A0A0A] border border-[#292929] rounded-xl p-3 text-sm text-[#FFFFFF] placeholder-[#737373] focus:outline-none focus:border-[#B7F000]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#A1A1AA] mb-1.5">
+                  <label className="block text-xs font-semibold text-[#A3A3A3] mb-1.5">
                     Phone Number *
                   </label>
                   <input
@@ -475,7 +475,7 @@ function EditProductContent() {
                     value={form.phone}
                     onChange={handleChange}
                     required
-                    className="w-full bg-[#100D1B] border border-[#302641] rounded-xl p-3 text-sm text-[#F8FAFC] placeholder-[#71717A] focus:outline-none focus:border-[#A855F7]"
+                    className="w-full bg-[#0A0A0A] border border-[#292929] rounded-xl p-3 text-sm text-[#FFFFFF] placeholder-[#737373] focus:outline-none focus:border-[#B7F000]"
                   />
                 </div>
               </div>
@@ -488,9 +488,9 @@ function EditProductContent() {
                     name="isActive"
                     checked={form.isActive}
                     onChange={handleChange}
-                    className="w-4 h-4 rounded-md accent-[#A855F7] bg-[#100D1B] border-[#302641]"
+                    className="w-4 h-4 rounded-md accent-[#B7F000] bg-[#0A0A0A] border-[#292929]"
                   />
-                  <span className="text-sm font-medium text-[#F8FAFC]">
+                  <span className="text-sm font-medium text-[#FFFFFF]">
                     Listing is Active (uncheck to temporarily deactivate)
                   </span>
                 </label>
@@ -501,7 +501,7 @@ function EditProductContent() {
                 <button
                   type="submit"
                   disabled={saving || uploading}
-                  className="flex-1 bg-[#A855F7] hover:bg-[#9333EA] text-white font-bold py-3.5 rounded-xl transition disabled:opacity-50 text-sm shadow-md shadow-purple-900/30"
+                  className="flex-1 bg-[#B7F000] hover:bg-[#A2D900] text-[#000000] font-bold py-3.5 rounded-xl transition disabled:opacity-50 text-sm shadow-md "
                 >
                   {saving ? "Saving Changes..." : "Save Changes"}
                 </button>
@@ -509,7 +509,7 @@ function EditProductContent() {
                 <button
                   type="button"
                   onClick={() => router.back()}
-                  className="bg-[#100D1B] hover:bg-[#1E1930] border border-[#302641] text-[#A1A1AA] hover:text-white font-semibold px-6 py-3.5 rounded-xl transition text-sm"
+                  className="bg-[#0A0A0A] hover:bg-[#1A1A1A] border border-[#292929] text-[#A3A3A3] hover:text-white font-semibold px-6 py-3.5 rounded-xl transition text-sm"
                 >
                   Cancel
                 </button>
@@ -528,8 +528,8 @@ export default function EditProductPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#090711] flex items-center justify-center">
-          <p className="text-[#A855F7] font-semibold">Loading product editor...</p>
+        <div className="min-h-screen bg-[#000000] flex items-center justify-center">
+          <p className="text-[#B7F000] font-semibold">Loading product editor...</p>
         </div>
       }
     >

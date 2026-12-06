@@ -185,11 +185,11 @@ function ProductDetailsContent() {
   // Loading screen
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#090711] flex flex-col justify-between">
+      <div className="min-h-screen bg-[#000000] flex flex-col justify-between">
         <Navbar />
         <div className="max-w-4xl mx-auto px-6 py-20 text-center">
-          <div className="inline-block animate-spin rounded-full h-10 w-10 border-4 border-[#A855F7] border-t-transparent mb-4" />
-          <p className="text-[#A1A1AA] font-medium">Loading product details...</p>
+          <div className="inline-block animate-spin rounded-full h-10 w-10 border-4 border-[#B7F000] border-t-transparent mb-4" />
+          <p className="text-[#A3A3A3] font-medium">Loading product details...</p>
         </div>
         <Footer />
       </div>
@@ -199,21 +199,21 @@ function ProductDetailsContent() {
   // Product not found
   if (error || !product) {
     return (
-      <div className="min-h-screen bg-[#090711] flex flex-col justify-between">
+      <div className="min-h-screen bg-[#000000] flex flex-col justify-between">
         <Navbar />
         <div className="max-w-md mx-auto px-6 py-24 text-center">
           <div className="bg-red-950/40 text-red-300 border border-red-500/40 p-4 rounded-2xl inline-block mb-4">
             <AlertCircle size={40} />
           </div>
-          <h1 className="text-2xl font-bold text-[#F8FAFC]">
+          <h1 className="text-2xl font-bold text-[#FFFFFF]">
             Product Not Found
           </h1>
-          <p className="text-[#A1A1AA] mt-2 text-sm leading-relaxed">
+          <p className="text-[#A3A3A3] mt-2 text-sm leading-relaxed">
             {error || "This listing is either unavailable, has been sold, or was removed by the student."}
           </p>
           <Link
             href="/products"
-            className="mt-6 inline-block bg-[#A855F7] hover:bg-[#9333EA] text-white font-semibold px-6 py-3 rounded-xl transition shadow-md shadow-purple-900/30 text-sm"
+            className="mt-6 inline-block bg-[#B7F000] hover:bg-[#A2D900] text-[#000000] font-semibold px-6 py-3 rounded-xl transition shadow-md  text-sm"
           >
             Browse Marketplace
           </Link>
@@ -229,7 +229,7 @@ function ProductDetailsContent() {
   const currentUrl = typeof window !== "undefined" ? window.location.href : "";
 
   return (
-    <div className="min-h-screen bg-[#090711] text-[#F8FAFC] flex flex-col justify-between selection:bg-[#A855F7]/30 selection:text-white">
+    <div className="min-h-screen bg-[#000000] text-[#FFFFFF] flex flex-col justify-between selection:bg-[#B7F000]/30 selection:text-white">
       <div>
         <Navbar />
 
@@ -238,7 +238,7 @@ function ProductDetailsContent() {
           <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
             <Link
               href="/products"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#D8B4FE] hover:text-white transition"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#A3A3A3] hover:text-white transition"
             >
               <ArrowLeft size={16} />
               Back to Marketplace
@@ -247,7 +247,7 @@ function ProductDetailsContent() {
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setShowQrModal(true)}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-xl bg-[#171326] border border-[#302641] hover:border-[#A855F7] text-[#D8B4FE] hover:text-white transition shadow-sm"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-xl bg-[#111111] border border-[#292929] hover:border-[#B7F000] text-[#A3A3A3] hover:text-white transition shadow-sm"
                 title="Share QR Code"
               >
                 <QrCode size={15} />
@@ -256,7 +256,7 @@ function ProductDetailsContent() {
 
               <button
                 onClick={toggleFavorite}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-xl bg-[#171326] border border-[#302641] hover:border-[#A855F7] text-[#D8B4FE] hover:text-white transition shadow-sm"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-xl bg-[#111111] border border-[#292929] hover:border-[#B7F000] text-[#A3A3A3] hover:text-white transition shadow-sm"
               >
                 <Heart
                   size={15}
@@ -268,10 +268,10 @@ function ProductDetailsContent() {
           </div>
 
           {/* Product details card */}
-          <div className="bg-[#171326] rounded-3xl border border-[#302641] overflow-hidden shadow-xl">
+          <div className="bg-[#111111] rounded-3xl border border-[#292929] overflow-hidden shadow-xl">
             <div className="grid grid-cols-1 md:grid-cols-2">
               {/* Media Section */}
-              <div className="relative bg-[#100D1B] p-8 flex items-center justify-center min-h-[360px] md:min-h-[460px] border-b md:border-b-0 md:border-r border-[#302641]">
+              <div className="relative bg-[#0A0A0A] p-8 flex items-center justify-center min-h-[360px] md:min-h-[460px] border-b md:border-b-0 md:border-r border-[#292929]">
                 {product.image && !imageError ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
@@ -291,10 +291,10 @@ function ProductDetailsContent() {
                   <span
                     className={`text-xs px-3 py-1 rounded-full font-bold shadow-md ${
                       type === "Free"
-                        ? "bg-[#22C55E] text-white"
+                        ? "bg-[#B7F000] text-[#000000]"
                         : type === "Exchange"
                         ? "bg-cyan-500 text-white"
-                        : "bg-[#A855F7] text-white"
+                        : "bg-[#B7F000] text-[#000000]"
                     }`}
                   >
                     {type === "Free" ? "FREE" : type === "Exchange" ? "EXCHANGE" : "FOR SALE"}
@@ -324,20 +324,20 @@ function ProductDetailsContent() {
               <div className="p-6 sm:p-10 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center gap-2 mb-3">
-                    <span className="text-xs font-semibold bg-[#1E1930] text-[#D8B4FE] border border-[#302641] px-3 py-1 rounded-full">
+                    <span className="text-xs font-semibold bg-[#1A1A1A] text-[#A3A3A3] border border-[#292929] px-3 py-1 rounded-full">
                       {product.category}
                     </span>
-                    <span className="text-xs text-[#A1A1AA] font-medium">
+                    <span className="text-xs text-[#A3A3A3] font-medium">
                       Condition: {product.condition}
                     </span>
                   </div>
 
-                  <h1 className="text-2xl sm:text-3xl font-extrabold text-[#F8FAFC] tracking-tight leading-snug">
+                  <h1 className="text-2xl sm:text-3xl font-extrabold text-[#FFFFFF] tracking-tight leading-snug">
                     {product.name}
                   </h1>
 
                   <div className="mt-4 mb-6">
-                    <p className="text-3xl sm:text-4xl font-black text-[#C084FC]">
+                    <p className="text-3xl sm:text-4xl font-black text-[#B7F000]">
                       {type === "Free"
                         ? "FREE"
                         : type === "Exchange"
@@ -357,45 +357,45 @@ function ProductDetailsContent() {
                   </div>
 
                   {/* Attributes list */}
-                  <div className="border-t border-b border-[#302641] py-5 my-5 space-y-3.5 text-sm">
+                  <div className="border-t border-b border-[#292929] py-5 my-5 space-y-3.5 text-sm">
                     <div className="flex items-center justify-between">
-                      <span className="text-[#A1A1AA] flex items-center gap-2">
-                        <Tag size={16} className="text-[#A855F7]" />
+                      <span className="text-[#A3A3A3] flex items-center gap-2">
+                        <Tag size={16} className="text-[#B7F000]" />
                         Category
                       </span>
-                      <span className="font-semibold text-[#F8FAFC]">
+                      <span className="font-semibold text-[#FFFFFF]">
                         {product.category}
                       </span>
                     </div>
 
                     <div className="flex items-center justify-between">
-                      <span className="text-[#A1A1AA] flex items-center gap-2">
-                        <Package size={16} className="text-[#A855F7]" />
+                      <span className="text-[#A3A3A3] flex items-center gap-2">
+                        <Package size={16} className="text-[#B7F000]" />
                         Condition
                       </span>
-                      <span className="font-semibold text-[#F8FAFC]">
+                      <span className="font-semibold text-[#FFFFFF]">
                         {product.condition}
                       </span>
                     </div>
 
                     <div className="flex items-center justify-between">
-                      <span className="text-[#A1A1AA] flex items-center gap-2">
-                        <MapPin size={16} className="text-[#A855F7]" />
+                      <span className="text-[#A3A3A3] flex items-center gap-2">
+                        <MapPin size={16} className="text-[#B7F000]" />
                         Pickup Location
                       </span>
-                      <span className="font-semibold text-[#F8FAFC]">
+                      <span className="font-semibold text-[#FFFFFF]">
                         {product.location || "Campus Center"}
                       </span>
                     </div>
 
                     <div className="flex items-center justify-between">
-                      <span className="text-[#A1A1AA] flex items-center gap-2">
-                        <User size={16} className="text-[#A855F7]" />
+                      <span className="text-[#A3A3A3] flex items-center gap-2">
+                        <User size={16} className="text-[#B7F000]" />
                         Seller
                       </span>
                       <Link
                         href={`/seller/${encodeURIComponent(product.seller)}`}
-                        className="font-semibold text-[#D8B4FE] hover:text-white hover:underline transition"
+                        className="font-semibold text-[#A3A3A3] hover:text-white hover:underline transition"
                       >
                         {product.seller} →
                       </Link>
@@ -403,11 +403,11 @@ function ProductDetailsContent() {
 
                     {product.createdAt && (
                       <div className="flex items-center justify-between">
-                        <span className="text-[#A1A1AA] flex items-center gap-2">
-                          <Calendar size={16} className="text-[#A855F7]" />
+                        <span className="text-[#A3A3A3] flex items-center gap-2">
+                          <Calendar size={16} className="text-[#B7F000]" />
                           Listed Date
                         </span>
-                        <span className="font-semibold text-[#F8FAFC]">
+                        <span className="font-semibold text-[#FFFFFF]">
                           {new Date(product.createdAt).toLocaleDateString()}
                         </span>
                       </div>
@@ -416,28 +416,28 @@ function ProductDetailsContent() {
 
                   {/* Description */}
                   <div className="mb-6">
-                    <h3 className="font-bold text-[#A1A1AA] uppercase tracking-wider text-xs mb-2">
+                    <h3 className="font-bold text-[#A3A3A3] uppercase tracking-wider text-xs mb-2">
                       Description
                     </h3>
-                    <p className="text-[#A1A1AA] text-sm sm:text-base leading-relaxed whitespace-pre-line">
+                    <p className="text-[#A3A3A3] text-sm sm:text-base leading-relaxed whitespace-pre-line">
                       {product.description}
                     </p>
                   </div>
                 </div>
 
                 {/* Interaction & Action Bar */}
-                <div className="space-y-3 pt-4 border-t border-[#302641]">
+                <div className="space-y-3 pt-4 border-t border-[#292929]">
                   {/* Primary Enquiry Button */}
                   {isAvailable ? (
                     <Link
                       href={`/products/${id}/enquire`}
-                      className="flex items-center justify-center gap-2 bg-[#A855F7] hover:bg-[#9333EA] text-white font-bold py-3.5 px-6 rounded-xl transition shadow-md shadow-purple-900/30 w-full text-sm"
+                      className="flex items-center justify-center gap-2 bg-[#B7F000] hover:bg-[#A2D900] text-[#000000] font-bold py-3.5 px-6 rounded-xl transition shadow-md  w-full text-sm"
                     >
                       <Sparkles size={18} />
                       Enquire / Make an Offer
                     </Link>
                   ) : (
-                    <div className="w-full text-center py-3.5 px-6 rounded-xl bg-[#100D1B] border border-[#302641] text-[#71717A] font-semibold text-sm">
+                    <div className="w-full text-center py-3.5 px-6 rounded-xl bg-[#0A0A0A] border border-[#292929] text-[#737373] font-semibold text-sm">
                       This listing is currently {status.toLowerCase()}
                     </div>
                   )}
@@ -445,9 +445,9 @@ function ProductDetailsContent() {
                   {/* Direct Contact Button */}
                   <a
                     href={`tel:${product.phone}`}
-                    className="flex items-center justify-center gap-2 bg-[#1E1930] hover:bg-[#251f3d] text-[#F8FAFC] font-semibold py-3 px-6 rounded-xl border border-[#302641] transition w-full text-sm"
+                    className="flex items-center justify-center gap-2 bg-[#1A1A1A] hover:bg-[#251f3d] text-[#FFFFFF] font-semibold py-3 px-6 rounded-xl border border-[#292929] transition w-full text-sm"
                   >
-                    <Phone size={16} className="text-[#A855F7]" />
+                    <Phone size={16} className="text-[#B7F000]" />
                     Call Seller ({product.phone})
                   </a>
 
@@ -455,7 +455,7 @@ function ProductDetailsContent() {
                   <div className="grid grid-cols-2 gap-3 pt-2">
                     <Link
                       href={`/products/${id}/edit`}
-                      className="flex items-center justify-center gap-1.5 border border-[#302641] text-[#D8B4FE] hover:bg-[#1E1930] py-2.5 rounded-xl transition text-xs font-semibold"
+                      className="flex items-center justify-center gap-1.5 border border-[#292929] text-[#A3A3A3] hover:bg-[#1A1A1A] py-2.5 rounded-xl transition text-xs font-semibold"
                     >
                       <Pencil size={14} />
                       Edit Listing
@@ -480,17 +480,17 @@ function ProductDetailsContent() {
             <section className="mt-16">
               <div className="flex justify-between items-center mb-6">
                 <div>
-                  <h2 className="text-xl sm:text-2xl font-extrabold text-[#F8FAFC]">
+                  <h2 className="text-xl sm:text-2xl font-extrabold text-[#FFFFFF]">
                     Similar Products in {product.category}
                   </h2>
-                  <p className="text-xs sm:text-sm text-[#A1A1AA] mt-1">
+                  <p className="text-xs sm:text-sm text-[#A3A3A3] mt-1">
                     Other students also listed these related items
                   </p>
                 </div>
 
                 <Link
                   href={`/products?category=${encodeURIComponent(product.category)}`}
-                  className="text-xs sm:text-sm font-semibold text-[#C084FC] hover:text-white transition"
+                  className="text-xs sm:text-sm font-semibold text-[#B7F000] hover:text-white transition"
                 >
                   View All in {product.category} →
                 </Link>
@@ -513,27 +513,27 @@ function ProductDetailsContent() {
           {/* QR Code Share Modal */}
           {showQrModal && (
             <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-              <div className="bg-[#171326] rounded-3xl p-6 sm:p-8 max-w-sm w-full shadow-2xl text-center relative border border-[#302641]">
+              <div className="bg-[#111111] rounded-3xl p-6 sm:p-8 max-w-sm w-full shadow-2xl text-center relative border border-[#292929]">
                 <button
                   onClick={() => setShowQrModal(false)}
-                  className="absolute top-4 right-4 p-2 text-[#71717A] hover:text-white rounded-full"
+                  className="absolute top-4 right-4 p-2 text-[#737373] hover:text-white rounded-full"
                 >
                   <X size={20} />
                 </button>
 
-                <div className="w-12 h-12 bg-[#1E1930] text-[#A855F7] border border-[#302641] rounded-2xl flex items-center justify-center mx-auto mb-3">
+                <div className="w-12 h-12 bg-[#1A1A1A] text-[#B7F000] border border-[#292929] rounded-2xl flex items-center justify-center mx-auto mb-3">
                   <QrCode size={24} />
                 </div>
 
-                <h3 className="text-lg font-bold text-[#F8FAFC]">
+                <h3 className="text-lg font-bold text-[#FFFFFF]">
                   Scan to Open on Campus
                 </h3>
-                <p className="text-xs text-[#A1A1AA] mt-1 mb-5">
+                <p className="text-xs text-[#A3A3A3] mt-1 mb-5">
                   Scan this QR code with a phone camera to view this listing instantly.
                 </p>
 
                 {/* QR Code Image from public API */}
-                <div className="bg-white p-3 rounded-2xl border border-[#302641] inline-block shadow-inner mb-5">
+                <div className="bg-white p-3 rounded-2xl border border-[#292929] inline-block shadow-inner mb-5">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={`https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(
@@ -547,7 +547,7 @@ function ProductDetailsContent() {
                 <div className="space-y-2">
                   <button
                     onClick={handleCopyShareLink}
-                    className="w-full flex items-center justify-center gap-2 bg-[#A855F7] hover:bg-[#9333EA] text-white font-semibold py-3 rounded-xl transition text-xs shadow-md shadow-purple-900/30"
+                    className="w-full flex items-center justify-center gap-2 bg-[#B7F000] hover:bg-[#A2D900] text-[#000000] font-semibold py-3 rounded-xl transition text-xs shadow-md "
                   >
                     {copiedLink ? <Check size={16} /> : <Copy size={16} />}
                     {copiedLink ? "Link Copied!" : "Copy Listing Link"}
@@ -555,7 +555,7 @@ function ProductDetailsContent() {
 
                   <button
                     onClick={() => setShowQrModal(false)}
-                    className="w-full text-xs text-[#A1A1AA] hover:text-white py-2 transition"
+                    className="w-full text-xs text-[#A3A3A3] hover:text-white py-2 transition"
                   >
                     Close
                   </button>
@@ -575,8 +575,8 @@ export default function ProductDetailsPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#090711] flex items-center justify-center">
-          <p className="text-[#A855F7] font-semibold">Loading product...</p>
+        <div className="min-h-screen bg-[#000000] flex items-center justify-center">
+          <p className="text-[#B7F000] font-semibold">Loading product...</p>
         </div>
       }
     >

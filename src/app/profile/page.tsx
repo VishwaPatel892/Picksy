@@ -197,23 +197,23 @@ export default function ProfilePage() {
     : "Member";
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#090711] text-[#F8FAFC]">
+    <div className="min-h-screen flex flex-col bg-[#000000] text-[#FFFFFF]">
       <Navbar />
 
       <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
         {loading ? (
-          <div className="bg-[#171326] border border-[#302641] rounded-2xl p-10 text-center text-[#A1A1AA]">
-            <Loader2 className="w-7 h-7 animate-spin mx-auto mb-3 text-[#A855F7]" />
+          <div className="bg-[#111111] border border-[#292929] rounded-2xl p-10 text-center text-[#A3A3A3]">
+            <Loader2 className="w-7 h-7 animate-spin mx-auto mb-3 text-[#B7F000]" />
             Loading your profile...
           </div>
         ) : !user ? (
-          <div className="bg-[#171326] border border-[#302641] rounded-2xl p-10 text-center">
+          <div className="bg-[#111111] border border-[#292929] rounded-2xl p-10 text-center">
             <p className="text-[#FCA5A5] mb-4">
               {error || "Unable to load profile."}
             </p>
             <Link
               href="/login"
-              className="inline-flex items-center gap-2 bg-[#A855F7] text-white px-5 py-2.5 rounded-xl font-semibold"
+              className="inline-flex items-center gap-2 bg-[#B7F000] text-[#000000] px-5 py-2.5 rounded-xl font-semibold"
             >
               Go to Login
             </Link>
@@ -231,20 +231,20 @@ export default function ProfilePage() {
             )}
 
             {success && (
-              <div className="flex items-start gap-2.5 bg-[#22C55E]/10 border border-[#22C55E]/40 text-[#86EFAC] text-sm px-4 py-3 rounded-xl">
+              <div className="flex items-start gap-2.5 bg-[#B7F000]/10 border border-[#B7F000]/40 text-[#B7F000] text-sm px-4 py-3 rounded-xl">
                 <CheckCircle2
                   size={18}
-                  className="shrink-0 mt-0.5 text-[#22C55E]"
+                  className="shrink-0 mt-0.5 text-[#B7F000]"
                 />
                 <span>{success}</span>
               </div>
             )}
 
             {/* Profile Card */}
-            <section className="bg-[#171326] border border-[#302641] rounded-2xl p-6 sm:p-8 shadow-[0_0_30px_-15px_rgba(168,85,247,0.25)]">
+            <section className="bg-[#111111] border border-[#292929] rounded-2xl p-6 sm:p-8 ">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
                 <div className="flex items-center gap-5">
-                  <div className="relative w-20 h-20 rounded-2xl bg-[#1E1930] border border-[#302641] flex items-center justify-center overflow-hidden shrink-0">
+                  <div className="relative w-20 h-20 rounded-2xl bg-[#1A1A1A] border border-[#292929] flex items-center justify-center overflow-hidden shrink-0">
                     {(isEditing ? editImage : user.profileImage) ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
@@ -253,19 +253,19 @@ export default function ProfilePage() {
                         className="w-full h-full object-cover"
                       />
                     ) : (
-                      <User size={34} className="text-[#A855F7]" />
+                      <User size={34} className="text-[#B7F000]" />
                     )}
                   </div>
 
                   <div>
-                    <h1 className="text-2xl font-bold text-[#F8FAFC]">
+                    <h1 className="text-2xl font-bold text-[#FFFFFF]">
                       {user.name}
                     </h1>
-                    <p className="flex items-center gap-2 text-sm text-[#A1A1AA] mt-1">
-                      <Mail size={14} className="text-[#A855F7]" />
+                    <p className="flex items-center gap-2 text-sm text-[#A3A3A3] mt-1">
+                      <Mail size={14} className="text-[#B7F000]" />
                       <span>{user.email}</span>
                     </p>
-                    <p className="flex items-center gap-2 text-xs text-[#71717A] mt-1">
+                    <p className="flex items-center gap-2 text-xs text-[#737373] mt-1">
                       <Calendar size={13} />
                       <span>Member since {formattedDate}</span>
                     </p>
@@ -283,9 +283,9 @@ export default function ProfilePage() {
                         setError("");
                         setSuccess("");
                       }}
-                      className="inline-flex items-center gap-2 bg-[#1E1930] hover:bg-[#28213E] border border-[#302641] hover:border-[#A855F7]/50 text-[#F8FAFC] text-sm font-medium px-4 py-2.5 rounded-xl transition cursor-pointer"
+                      className="inline-flex items-center gap-2 bg-[#1A1A1A] hover:bg-[#222222] border border-[#292929] hover:border-[#B7F000]/50 text-[#FFFFFF] text-sm font-medium px-4 py-2.5 rounded-xl transition cursor-pointer"
                     >
-                      <Pencil size={15} className="text-[#A855F7]" />
+                      <Pencil size={15} className="text-[#B7F000]" />
                       <span>Edit Profile</span>
                     </button>
                   )}
@@ -306,12 +306,12 @@ export default function ProfilePage() {
               {isEditing && (
                 <form
                   onSubmit={handleSaveProfile}
-                  className="mt-6 pt-6 border-t border-[#302641] space-y-4 max-w-xl"
+                  className="mt-6 pt-6 border-t border-[#292929] space-y-4 max-w-xl"
                 >
                   <div>
                     <label
                       htmlFor="profile-name"
-                      className="block text-sm font-medium text-[#D8B4FE] mb-1.5"
+                      className="block text-sm font-medium text-[#A3A3A3] mb-1.5"
                     >
                       Full Name
                     </label>
@@ -321,12 +321,12 @@ export default function ProfilePage() {
                       required
                       value={editName}
                       onChange={(e) => setEditName(e.target.value)}
-                      className="w-full bg-[#100D1B] border border-[#302641] focus:border-[#A855F7] focus:outline-none rounded-xl px-4 py-2.5 text-sm text-[#F8FAFC]"
+                      className="w-full bg-[#0A0A0A] border border-[#292929] focus:border-[#B7F000] focus:outline-none rounded-xl px-4 py-2.5 text-sm text-[#FFFFFF]"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-[#D8B4FE] mb-1.5">
+                    <label className="block text-sm font-medium text-[#A3A3A3] mb-1.5">
                       Profile Picture
                     </label>
                     <div className="flex flex-wrap items-center gap-3">
@@ -341,7 +341,7 @@ export default function ProfilePage() {
                         type="button"
                         onClick={() => fileInputRef.current?.click()}
                         disabled={uploading}
-                        className="inline-flex items-center gap-2 bg-[#100D1B] border border-[#302641] hover:border-[#A855F7]/60 text-sm text-[#D8B4FE] px-4 py-2 rounded-xl transition cursor-pointer"
+                        className="inline-flex items-center gap-2 bg-[#0A0A0A] border border-[#292929] hover:border-[#B7F000]/60 text-sm text-[#A3A3A3] px-4 py-2 rounded-xl transition cursor-pointer"
                       >
                         <Upload size={15} />
                         <span>
@@ -365,7 +365,7 @@ export default function ProfilePage() {
                     <button
                       type="submit"
                       disabled={saving || uploading}
-                      className="inline-flex items-center gap-2 bg-[#A855F7] hover:bg-[#9333EA] text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition cursor-pointer disabled:opacity-60"
+                      className="inline-flex items-center gap-2 bg-[#B7F000] hover:bg-[#A2D900] text-[#000000] text-sm font-semibold px-5 py-2.5 rounded-xl transition cursor-pointer disabled:opacity-60"
                     >
                       <Check size={16} />
                       <span>{saving ? "Saving..." : "Save Changes"}</span>
@@ -373,7 +373,7 @@ export default function ProfilePage() {
                     <button
                       type="button"
                       onClick={() => setIsEditing(false)}
-                      className="inline-flex items-center gap-2 bg-[#100D1B] border border-[#302641] text-[#A1A1AA] hover:text-[#F8FAFC] text-sm font-medium px-4 py-2.5 rounded-xl transition cursor-pointer"
+                      className="inline-flex items-center gap-2 bg-[#0A0A0A] border border-[#292929] text-[#A3A3A3] hover:text-[#FFFFFF] text-sm font-medium px-4 py-2.5 rounded-xl transition cursor-pointer"
                     >
                       <X size={16} />
                       <span>Cancel</span>
@@ -384,14 +384,14 @@ export default function ProfilePage() {
             </section>
 
             {/* My Listings Section */}
-            <section className="bg-[#171326] border border-[#302641] rounded-2xl p-6 sm:p-8">
+            <section className="bg-[#111111] border border-[#292929] rounded-2xl p-6 sm:p-8">
               <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
                 <div>
-                  <h2 className="text-xl font-bold text-[#F8FAFC] flex items-center gap-2">
-                    <Package size={20} className="text-[#A855F7]" />
+                  <h2 className="text-xl font-bold text-[#FFFFFF] flex items-center gap-2">
+                    <Package size={20} className="text-[#B7F000]" />
                     <span>My Listings ({listings.length})</span>
                   </h2>
-                  <p className="text-sm text-[#A1A1AA] mt-0.5">
+                  <p className="text-sm text-[#A3A3A3] mt-0.5">
                     Manage your items or post something new on Picksy.
                   </p>
                 </div>
@@ -399,13 +399,13 @@ export default function ProfilePage() {
                 <div className="flex items-center gap-3">
                   <Link
                     href="/my-listings"
-                    className="text-sm font-medium text-[#C084FC] hover:text-[#A855F7] transition"
+                    className="text-sm font-medium text-[#B7F000] hover:text-[#B7F000] transition"
                   >
                     Manage All
                   </Link>
                   <Link
                     href="/sell"
-                    className="inline-flex items-center gap-1.5 bg-[#A855F7] hover:bg-[#9333EA] text-white text-sm font-semibold px-4 py-2 rounded-xl transition"
+                    className="inline-flex items-center gap-1.5 bg-[#B7F000] hover:bg-[#A2D900] text-[#000000] text-sm font-semibold px-4 py-2 rounded-xl transition"
                   >
                     <PlusCircle size={15} />
                     <span>Sell Product</span>
@@ -414,13 +414,13 @@ export default function ProfilePage() {
               </div>
 
               {listings.length === 0 ? (
-                <div className="text-center py-10 bg-[#100D1B] border border-dashed border-[#302641] rounded-xl">
-                  <p className="text-[#A1A1AA] text-sm mb-3">
+                <div className="text-center py-10 bg-[#0A0A0A] border border-dashed border-[#292929] rounded-xl">
+                  <p className="text-[#A3A3A3] text-sm mb-3">
                     You haven&apos;t posted any listings yet.
                   </p>
                   <Link
                     href="/sell"
-                    className="inline-flex items-center gap-2 bg-[#A855F7] hover:bg-[#9333EA] text-white text-sm font-semibold px-4 py-2 rounded-xl transition"
+                    className="inline-flex items-center gap-2 bg-[#B7F000] hover:bg-[#A2D900] text-[#000000] text-sm font-semibold px-4 py-2 rounded-xl transition"
                   >
                     <PlusCircle size={15} />
                     <span>Create Your First Listing</span>
@@ -431,18 +431,18 @@ export default function ProfilePage() {
                   {listings.map((item) => (
                     <div
                       key={item._id}
-                      className="bg-[#100D1B] border border-[#302641] rounded-xl p-4 flex flex-col justify-between gap-3"
+                      className="bg-[#0A0A0A] border border-[#292929] rounded-xl p-4 flex flex-col justify-between gap-3"
                     >
                       <div>
                         <div className="flex items-start justify-between gap-2">
-                          <h3 className="font-semibold text-[#F8FAFC] line-clamp-1">
+                          <h3 className="font-semibold text-[#FFFFFF] line-clamp-1">
                             {item.name}
                           </h3>
-                          <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#1E1930] border border-[#302641] text-[#D8B4FE] shrink-0">
+                          <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#1A1A1A] border border-[#292929] text-[#A3A3A3] shrink-0">
                             {item.status || "Available"}
                           </span>
                         </div>
-                        <p className="text-sm font-bold text-[#C084FC] mt-1">
+                        <p className="text-sm font-bold text-[#B7F000] mt-1">
                           {item.listingType === "Free"
                             ? "FREE"
                             : item.listingType === "Exchange"
@@ -451,17 +451,17 @@ export default function ProfilePage() {
                         </p>
                       </div>
 
-                      <div className="flex items-center justify-between pt-2 border-t border-[#302641]/60 text-xs">
+                      <div className="flex items-center justify-between pt-2 border-t border-[#292929]/60 text-xs">
                         <Link
                           href={`/products/${item._id}`}
-                          className="inline-flex items-center gap-1 text-[#A1A1AA] hover:text-[#F8FAFC]"
+                          className="inline-flex items-center gap-1 text-[#A3A3A3] hover:text-[#FFFFFF]"
                         >
                           <ExternalLink size={13} />
                           <span>View</span>
                         </Link>
                         <Link
                           href={`/products/${item._id}/edit`}
-                          className="inline-flex items-center gap-1 text-[#C084FC] hover:text-[#A855F7]"
+                          className="inline-flex items-center gap-1 text-[#B7F000] hover:text-[#B7F000]"
                         >
                           <Pencil size={13} />
                           <span>Edit</span>

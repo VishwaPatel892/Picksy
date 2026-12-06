@@ -73,23 +73,23 @@ export default function FavoritesPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#090711] text-[#F8FAFC] flex flex-col justify-between selection:bg-[#A855F7]/30 selection:text-white">
+    <div className="min-h-screen bg-[#000000] text-[#FFFFFF] flex flex-col justify-between selection:bg-[#B7F000]/30 selection:text-white">
       <div>
         <Navbar />
 
         {/* Header */}
-        <section className="relative overflow-hidden bg-[#100D1B] border-b border-[#302641] text-center py-12 px-5">
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[200px] bg-[#A855F7]/10 blur-3xl pointer-events-none -z-10" />
+        <section className="relative overflow-hidden bg-[#0A0A0A] border-b border-[#292929] text-center py-12 px-5">
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[200px] bg-[#B7F000]/10 blur-3xl pointer-events-none -z-10" />
 
           <div className="max-w-4xl mx-auto relative z-10">
-            <div className="inline-flex items-center gap-2 bg-[#171326] border border-[#302641] px-4 py-1.5 rounded-full text-xs font-semibold mb-3 text-[#D8B4FE]">
+            <div className="inline-flex items-center gap-2 bg-[#111111] border border-[#292929] px-4 py-1.5 rounded-full text-xs font-semibold mb-3 text-[#A3A3A3]">
               <Heart size={14} className="fill-red-500 text-red-500" />
               <span>Wishlist</span>
             </div>
-            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#F8FAFC]">
+            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#FFFFFF]">
               My Saved Favorites
             </h1>
-            <p className="text-[#A1A1AA] text-sm mt-2 max-w-lg mx-auto">
+            <p className="text-[#A3A3A3] text-sm mt-2 max-w-lg mx-auto">
               Keep track of items you are considering before purchasing or contacting sellers.
             </p>
           </div>
@@ -97,10 +97,10 @@ export default function FavoritesPage() {
 
         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           {/* Transparency Info Box regarding Browser-Local Persistence */}
-          <div className="bg-[#171326] border border-[#302641] rounded-2xl p-4 sm:p-5 mb-8 flex items-start gap-3.5 text-xs text-[#A1A1AA] leading-relaxed shadow-sm">
-            <Info size={18} className="text-[#A855F7] shrink-0 mt-0.5" />
+          <div className="bg-[#111111] border border-[#292929] rounded-2xl p-4 sm:p-5 mb-8 flex items-start gap-3.5 text-xs text-[#A3A3A3] leading-relaxed shadow-sm">
+            <Info size={18} className="text-[#B7F000] shrink-0 mt-0.5" />
             <div>
-              <strong className="font-semibold text-[#F8FAFC]">
+              <strong className="font-semibold text-[#FFFFFF]">
                 Storage & Device Persistence Note:
               </strong>{" "}
               In this lightweight version, your favorites are safely persisted in this browser&apos;s local storage. They remain intact across page reloads and browser sessions on this device.
@@ -109,7 +109,7 @@ export default function FavoritesPage() {
 
           <div className="flex flex-wrap justify-between items-center gap-4 mb-6">
             <div>
-              <h2 className="text-xl font-bold text-[#F8FAFC]">
+              <h2 className="text-xl font-bold text-[#FFFFFF]">
                 Saved Items ({products.length})
               </h2>
             </div>
@@ -136,11 +136,11 @@ export default function FavoritesPage() {
               {[1, 2, 3].map((i) => (
                 <div
                   key={i}
-                  className="bg-[#171326] rounded-2xl p-5 border border-[#302641] animate-pulse space-y-4"
+                  className="bg-[#111111] rounded-2xl p-5 border border-[#292929] animate-pulse space-y-4"
                 >
-                  <div className="h-44 bg-[#1E1930] rounded-xl" />
-                  <div className="h-5 bg-[#1E1930] rounded w-3/4" />
-                  <div className="h-4 bg-[#1E1930] rounded w-1/2" />
+                  <div className="h-44 bg-[#1A1A1A] rounded-xl" />
+                  <div className="h-5 bg-[#1A1A1A] rounded w-3/4" />
+                  <div className="h-4 bg-[#1A1A1A] rounded w-1/2" />
                 </div>
               ))}
             </div>
@@ -157,22 +157,22 @@ export default function FavoritesPage() {
               ))}
             </div>
           ) : (
-            <div className="bg-[#171326] rounded-3xl p-12 text-center border border-[#302641] max-w-md mx-auto shadow-lg">
-              <div className="w-16 h-16 bg-[#1E1930] text-[#A855F7] border border-[#302641] rounded-2xl flex items-center justify-center mx-auto mb-4">
-                <Heart size={30} className="text-[#A855F7]" />
+            <div className="bg-[#111111] rounded-3xl p-12 text-center border border-[#292929] max-w-md mx-auto shadow-lg">
+              <div className="w-16 h-16 bg-[#1A1A1A] text-[#B7F000] border border-[#292929] rounded-2xl flex items-center justify-center mx-auto mb-4">
+                <Heart size={30} className="text-[#B7F000]" />
               </div>
 
-              <h3 className="text-xl font-bold text-[#F8FAFC]">
+              <h3 className="text-xl font-bold text-[#FFFFFF]">
                 No Favorites Saved Yet
               </h3>
 
-              <p className="text-[#A1A1AA] text-sm mt-2 leading-relaxed">
+              <p className="text-[#A3A3A3] text-sm mt-2 leading-relaxed">
                 Tap the heart icon on any product card in the marketplace to add items to your wishlist.
               </p>
 
               <Link
                 href="/products"
-                className="inline-flex items-center gap-2 bg-[#A855F7] hover:bg-[#9333EA] text-white font-semibold px-6 py-3 rounded-xl mt-6 transition shadow-md shadow-purple-900/30 text-sm"
+                className="inline-flex items-center gap-2 bg-[#B7F000] hover:bg-[#A2D900] text-[#000000] font-semibold px-6 py-3 rounded-xl mt-6 transition shadow-md  text-sm"
               >
                 Explore Marketplace
                 <ArrowRight size={16} />

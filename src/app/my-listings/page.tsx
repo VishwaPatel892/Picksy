@@ -130,24 +130,24 @@ export default function MyListingsPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#090711] text-[#F8FAFC]">
+    <div className="min-h-screen flex flex-col bg-[#000000] text-[#FFFFFF]">
       <Navbar />
 
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-bold text-[#F8FAFC] flex items-center gap-2.5">
-              <Package className="text-[#A855F7]" size={26} />
+            <h1 className="text-2xl sm:text-3xl font-bold text-[#FFFFFF] flex items-center gap-2.5">
+              <Package className="text-[#B7F000]" size={26} />
               <span>My Listings</span>
             </h1>
-            <p className="text-sm text-[#A1A1AA] mt-1">
+            <p className="text-sm text-[#A3A3A3] mt-1">
               Manage all items you&apos;ve posted on Picksy.
             </p>
           </div>
 
           <Link
             href="/sell"
-            className="inline-flex items-center gap-2 bg-[#A855F7] hover:bg-[#9333EA] text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition shadow-[0_0_18px_-3px_rgba(168,85,247,0.45)]"
+            className="inline-flex items-center gap-2 bg-[#B7F000] hover:bg-[#A2D900] text-[#000000] text-sm font-semibold px-4 py-2.5 rounded-xl transition "
           >
             <PlusCircle size={16} />
             <span>Sell Product</span>
@@ -162,18 +162,18 @@ export default function MyListingsPage() {
         )}
 
         {loading ? (
-          <div className="bg-[#171326] border border-[#302641] rounded-2xl p-12 text-center text-[#A1A1AA]">
-            <Loader2 className="w-7 h-7 animate-spin mx-auto mb-3 text-[#A855F7]" />
+          <div className="bg-[#111111] border border-[#292929] rounded-2xl p-12 text-center text-[#A3A3A3]">
+            <Loader2 className="w-7 h-7 animate-spin mx-auto mb-3 text-[#B7F000]" />
             Loading your listings...
           </div>
         ) : products.length === 0 ? (
-          <div className="bg-[#171326] border border-[#302641] rounded-2xl p-12 text-center">
-            <p className="text-[#A1A1AA] mb-4">
+          <div className="bg-[#111111] border border-[#292929] rounded-2xl p-12 text-center">
+            <p className="text-[#A3A3A3] mb-4">
               You don&apos;t have any listings yet.
             </p>
             <Link
               href="/sell"
-              className="inline-flex items-center gap-2 bg-[#A855F7] hover:bg-[#9333EA] text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition"
+              className="inline-flex items-center gap-2 bg-[#B7F000] hover:bg-[#A2D900] text-[#000000] text-sm font-semibold px-5 py-2.5 rounded-xl transition"
             >
               <PlusCircle size={16} />
               <span>Post Your First Item</span>
@@ -184,11 +184,11 @@ export default function MyListingsPage() {
             {products.map((item) => (
               <div
                 key={item._id}
-                className="bg-[#171326] border border-[#302641] rounded-2xl p-5 flex flex-col justify-between gap-4"
+                className="bg-[#111111] border border-[#292929] rounded-2xl p-5 flex flex-col justify-between gap-4"
               >
                 <div>
                   <div className="flex items-start justify-between gap-2">
-                    <h2 className="font-semibold text-lg text-[#F8FAFC] line-clamp-1">
+                    <h2 className="font-semibold text-lg text-[#FFFFFF] line-clamp-1">
                       {item.name}
                     </h2>
                     <span
@@ -196,15 +196,15 @@ export default function MyListingsPage() {
                         item.status === "Sold"
                           ? "bg-[#EF4444]/15 border-[#EF4444]/40 text-[#FCA5A5]"
                           : item.status === "Reserved"
-                          ? "bg-[#F59E0B]/15 border-[#F59E0B]/40 text-[#FCD34D]"
-                          : "bg-[#22C55E]/15 border-[#22C55E]/40 text-[#86EFAC]"
+                          ? "bg-[#A3A3A3]/15 border-[#A3A3A3]/40 text-[#FFFFFF]"
+                          : "bg-[#B7F000]/15 border-[#B7F000]/40 text-[#B7F000]"
                       }`}
                     >
                       {item.status || "Available"}
                     </span>
                   </div>
 
-                  <p className="text-base font-bold text-[#C084FC] mt-1">
+                  <p className="text-base font-bold text-[#B7F000] mt-1">
                     {item.listingType === "Free"
                       ? "FREE"
                       : item.listingType === "Exchange"
@@ -212,13 +212,13 @@ export default function MyListingsPage() {
                       : `₹${item.price}`}
                   </p>
 
-                  <p className="text-xs text-[#71717A] mt-1">
+                  <p className="text-xs text-[#737373] mt-1">
                     {item.category} • {item.condition} •{" "}
                     {item.isActive === false ? "Inactive" : "Active"}
                   </p>
                 </div>
 
-                <div className="space-y-3 pt-3 border-t border-[#302641]">
+                <div className="space-y-3 pt-3 border-t border-[#292929]">
                   <div className="flex flex-wrap gap-1.5">
                     {(["Available", "Reserved", "Sold"] as const).map((st) => (
                       <button
@@ -228,8 +228,8 @@ export default function MyListingsPage() {
                         onClick={() => updateStatus(item._id, st)}
                         className={`text-xs px-2.5 py-1 rounded-lg border transition cursor-pointer disabled:opacity-50 ${
                           item.status === st
-                            ? "bg-[#A855F7]/20 border-[#A855F7] text-[#F8FAFC]"
-                            : "bg-[#100D1B] border-[#302641] text-[#A1A1AA] hover:text-[#F8FAFC]"
+                            ? "bg-[#B7F000]/20 border-[#B7F000] text-[#FFFFFF]"
+                            : "bg-[#0A0A0A] border-[#292929] text-[#A3A3A3] hover:text-[#FFFFFF]"
                         }`}
                       >
                         {st}
@@ -241,14 +241,14 @@ export default function MyListingsPage() {
                     <div className="flex items-center gap-3">
                       <Link
                         href={`/products/${item._id}`}
-                        className="inline-flex items-center gap-1 text-[#A1A1AA] hover:text-[#F8FAFC]"
+                        className="inline-flex items-center gap-1 text-[#A3A3A3] hover:text-[#FFFFFF]"
                       >
                         <ExternalLink size={13} />
                         <span>View</span>
                       </Link>
                       <Link
                         href={`/products/${item._id}/edit`}
-                        className="inline-flex items-center gap-1 text-[#C084FC] hover:text-[#A855F7]"
+                        className="inline-flex items-center gap-1 text-[#B7F000] hover:text-[#B7F000]"
                       >
                         <Pencil size={13} />
                         <span>Edit</span>
@@ -262,7 +262,7 @@ export default function MyListingsPage() {
                         onClick={() =>
                           toggleActive(item._id, item.isActive !== false)
                         }
-                        className="inline-flex items-center gap-1 text-[#A1A1AA] hover:text-[#F8FAFC] cursor-pointer"
+                        className="inline-flex items-center gap-1 text-[#A3A3A3] hover:text-[#FFFFFF] cursor-pointer"
                         title={
                           item.isActive === false ? "Reactivate" : "Deactivate"
                         }

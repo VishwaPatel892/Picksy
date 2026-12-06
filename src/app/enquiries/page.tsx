@@ -113,23 +113,23 @@ export default function EnquiriesPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#090711] text-[#F8FAFC] flex flex-col justify-between selection:bg-[#A855F7]/30 selection:text-white">
+    <div className="min-h-screen bg-[#000000] text-[#FFFFFF] flex flex-col justify-between selection:bg-[#B7F000]/30 selection:text-white">
       <div>
         <Navbar />
 
         {/* Header */}
-        <section className="relative overflow-hidden bg-[#100D1B] border-b border-[#302641] text-center py-12 px-5">
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[200px] bg-[#A855F7]/10 blur-3xl pointer-events-none -z-10" />
+        <section className="relative overflow-hidden bg-[#0A0A0A] border-b border-[#292929] text-center py-12 px-5">
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[200px] bg-[#B7F000]/10 blur-3xl pointer-events-none -z-10" />
 
           <div className="max-w-4xl mx-auto relative z-10">
-            <div className="inline-flex items-center gap-2 bg-[#171326] border border-[#302641] px-4 py-1.5 rounded-full text-xs font-semibold mb-3 text-[#D8B4FE]">
-              <MessageSquare size={14} className="text-[#A855F7]" />
+            <div className="inline-flex items-center gap-2 bg-[#111111] border border-[#292929] px-4 py-1.5 rounded-full text-xs font-semibold mb-3 text-[#A3A3A3]">
+              <MessageSquare size={14} className="text-[#B7F000]" />
               <span>Campus Negotiations</span>
             </div>
-            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#F8FAFC]">
+            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#FFFFFF]">
               Buyer Enquiries & Offers
             </h1>
-            <p className="text-[#A1A1AA] text-sm mt-2 max-w-xl mx-auto">
+            <p className="text-[#A3A3A3] text-sm mt-2 max-w-xl mx-auto">
               Manage incoming questions, review proposed offer prices, and accept or decline deals.
             </p>
           </div>
@@ -137,16 +137,16 @@ export default function EnquiriesPage() {
 
         <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           {/* Tabs and Filter Control */}
-          <div className="bg-[#171326] rounded-2xl border border-[#302641] p-4 sm:p-5 mb-8 shadow-sm">
+          <div className="bg-[#111111] rounded-2xl border border-[#292929] p-4 sm:p-5 mb-8 shadow-sm">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               {/* Tab Switcher */}
-              <div className="flex flex-wrap sm:flex-nowrap bg-[#100D1B] p-1 rounded-xl text-xs font-semibold border border-[#302641] w-full sm:w-auto">
+              <div className="flex flex-wrap sm:flex-nowrap bg-[#0A0A0A] p-1 rounded-xl text-xs font-semibold border border-[#292929] w-full sm:w-auto">
                 <button
                   onClick={() => setActiveTab("all")}
                   className={`flex-1 sm:flex-initial text-center px-3 py-2 rounded-lg transition ${
                     activeTab === "all"
-                      ? "bg-[#A855F7] text-white shadow-sm"
-                      : "text-[#A1A1AA] hover:text-[#F8FAFC]"
+                      ? "bg-[#B7F000] text-[#000000] shadow-sm"
+                      : "text-[#A3A3A3] hover:text-[#FFFFFF]"
                   }`}
                 >
                   All Marketplace
@@ -156,8 +156,8 @@ export default function EnquiriesPage() {
                   onClick={() => setActiveTab("received")}
                   className={`flex-1 sm:flex-initial text-center px-3 py-2 rounded-lg transition ${
                     activeTab === "received"
-                      ? "bg-[#A855F7] text-white shadow-sm"
-                      : "text-[#A1A1AA] hover:text-[#F8FAFC]"
+                      ? "bg-[#B7F000] text-[#000000] shadow-sm"
+                      : "text-[#A3A3A3] hover:text-[#FFFFFF]"
                   }`}
                 >
                   Received as Seller
@@ -167,8 +167,8 @@ export default function EnquiriesPage() {
                   onClick={() => setActiveTab("sent")}
                   className={`flex-1 sm:flex-initial text-center px-3 py-2 rounded-lg transition ${
                     activeTab === "sent"
-                      ? "bg-[#A855F7] text-white shadow-sm"
-                      : "text-[#A1A1AA] hover:text-[#F8FAFC]"
+                      ? "bg-[#B7F000] text-[#000000] shadow-sm"
+                      : "text-[#A3A3A3] hover:text-[#FFFFFF]"
                   }`}
                 >
                   Sent as Buyer
@@ -178,20 +178,20 @@ export default function EnquiriesPage() {
               {/* Identity input when filtering */}
               {activeTab === "received" && (
                 <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 text-xs w-full sm:w-auto">
-                  <span className="text-[#A1A1AA] font-medium shrink-0">Seller Name:</span>
+                  <span className="text-[#A3A3A3] font-medium shrink-0">Seller Name:</span>
                   <input
                     type="text"
                     value={sellerFilter}
                     onChange={(e) => handleSellerNameSave(e.target.value)}
                     placeholder="Enter your seller name"
-                    className="bg-[#100D1B] border border-[#302641] rounded-lg px-3 py-1.5 text-xs text-[#F8FAFC] placeholder-[#71717A] focus:outline-none focus:border-[#A855F7] w-full sm:w-auto"
+                    className="bg-[#0A0A0A] border border-[#292929] rounded-lg px-3 py-1.5 text-xs text-[#FFFFFF] placeholder-[#737373] focus:outline-none focus:border-[#B7F000] w-full sm:w-auto"
                   />
                 </div>
               )}
 
               {activeTab === "sent" && (
                 <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 text-xs w-full sm:w-auto">
-                  <span className="text-[#A1A1AA] font-medium shrink-0">Buyer Phone:</span>
+                  <span className="text-[#A3A3A3] font-medium shrink-0">Buyer Phone:</span>
                   <input
                     type="text"
                     value={buyerFilter}
@@ -202,7 +202,7 @@ export default function EnquiriesPage() {
                       } catch {}
                     }}
                     placeholder="Your phone number"
-                    className="bg-[#100D1B] border border-[#302641] rounded-lg px-3 py-1.5 text-xs text-[#F8FAFC] placeholder-[#71717A] focus:outline-none focus:border-[#A855F7] w-full sm:w-auto"
+                    className="bg-[#0A0A0A] border border-[#292929] rounded-lg px-3 py-1.5 text-xs text-[#FFFFFF] placeholder-[#737373] focus:outline-none focus:border-[#B7F000] w-full sm:w-auto"
                   />
                 </div>
               )}
@@ -218,7 +218,7 @@ export default function EnquiriesPage() {
           )}
 
           {successMessage && (
-            <div className="flex items-center gap-2 bg-emerald-950/40 text-emerald-300 p-4 rounded-xl text-sm mb-6 border border-emerald-500/50">
+            <div className="flex items-center gap-2 bg-[#B7F000]/10 text-[#B7F000] p-4 rounded-xl text-sm mb-6 border border-[#B7F000]/40">
               <CheckCircle size={18} className="shrink-0" />
               <span>{successMessage}</span>
             </div>
@@ -230,25 +230,25 @@ export default function EnquiriesPage() {
               {[1, 2, 3].map((i) => (
                 <div
                   key={i}
-                  className="bg-[#171326] rounded-2xl p-6 border border-[#302641] animate-pulse space-y-3"
+                  className="bg-[#111111] rounded-2xl p-6 border border-[#292929] animate-pulse space-y-3"
                 >
-                  <div className="h-5 bg-[#1E1930] rounded w-1/3" />
-                  <div className="h-4 bg-[#1E1930] rounded w-1/2" />
-                  <div className="h-12 bg-[#1E1930] rounded" />
+                  <div className="h-5 bg-[#1A1A1A] rounded w-1/3" />
+                  <div className="h-4 bg-[#1A1A1A] rounded w-1/2" />
+                  <div className="h-12 bg-[#1A1A1A] rounded" />
                 </div>
               ))}
             </div>
           ) : enquiries.length === 0 ? (
-            <div className="bg-[#171326] rounded-3xl p-12 text-center border border-[#302641] max-w-md mx-auto shadow-lg">
-              <div className="w-16 h-16 bg-[#1E1930] text-[#A855F7] border border-[#302641] rounded-2xl flex items-center justify-center mx-auto mb-4">
+            <div className="bg-[#111111] rounded-3xl p-12 text-center border border-[#292929] max-w-md mx-auto shadow-lg">
+              <div className="w-16 h-16 bg-[#1A1A1A] text-[#B7F000] border border-[#292929] rounded-2xl flex items-center justify-center mx-auto mb-4">
                 <MessageSquare size={30} />
               </div>
 
-              <h3 className="text-xl font-bold text-[#F8FAFC]">
+              <h3 className="text-xl font-bold text-[#FFFFFF]">
                 No Enquiries Found
               </h3>
 
-              <p className="text-[#A1A1AA] text-sm mt-2 leading-relaxed">
+              <p className="text-[#A3A3A3] text-sm mt-2 leading-relaxed">
                 {activeTab === "received"
                   ? "You have not received any buyer enquiries for your listings yet."
                   : activeTab === "sent"
@@ -258,7 +258,7 @@ export default function EnquiriesPage() {
 
               <Link
                 href="/products"
-                className="inline-block mt-6 bg-[#A855F7] hover:bg-[#9333EA] text-white font-semibold px-6 py-2.5 rounded-xl transition shadow-md shadow-purple-900/30 text-sm"
+                className="inline-block mt-6 bg-[#B7F000] hover:bg-[#A2D900] text-[#000000] font-semibold px-6 py-2.5 rounded-xl transition shadow-md  text-sm"
               >
                 Browse Marketplace
               </Link>
@@ -277,39 +277,39 @@ export default function EnquiriesPage() {
                 return (
                   <div
                     key={enquiry._id}
-                    className="bg-[#171326] rounded-2xl p-5 sm:p-6 border border-[#302641] hover:border-[#A855F7]/50 transition shadow-sm"
+                    className="bg-[#111111] rounded-2xl p-5 sm:p-6 border border-[#292929] hover:border-[#B7F000]/50 transition shadow-sm"
                   >
                     {/* Header */}
-                    <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-[#302641]">
+                    <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-[#292929]">
                       <div>
                         {product ? (
                           <Link
                             href={`/products/${product._id}`}
-                            className="text-lg font-bold text-[#F8FAFC] hover:text-[#C084FC] transition flex items-center gap-1.5"
+                            className="text-lg font-bold text-[#FFFFFF] hover:text-[#B7F000] transition flex items-center gap-1.5"
                           >
                             <span>{product.emoji || "📦"}</span>
                             <span>{product.name}</span>
-                            <ExternalLink size={14} className="text-[#71717A]" />
+                            <ExternalLink size={14} className="text-[#737373]" />
                           </Link>
                         ) : (
-                          <span className="text-base font-bold text-[#71717A]">
+                          <span className="text-base font-bold text-[#737373]">
                             Product Unavailable
                           </span>
                         )}
 
-                        <div className="flex flex-wrap items-center gap-3 text-xs text-[#A1A1AA] mt-1">
+                        <div className="flex flex-wrap items-center gap-3 text-xs text-[#A3A3A3] mt-1">
                           {product && (
                             <>
                               <span>
                                 Seller:{" "}
-                                <strong className="text-[#F8FAFC]">
+                                <strong className="text-[#FFFFFF]">
                                   {product.seller}
                                 </strong>
                               </span>
                               <span>•</span>
                               <span>
                                 Listed Price:{" "}
-                                <strong className="text-[#C084FC]">
+                                <strong className="text-[#B7F000]">
                                   {product.listingType === "Free"
                                     ? "FREE"
                                     : product.listingType === "Exchange"
@@ -326,10 +326,10 @@ export default function EnquiriesPage() {
                       <span
                         className={`text-xs px-3 py-1 rounded-full font-bold flex items-center gap-1.5 border ${
                           isAccepted
-                            ? "bg-emerald-950/50 text-emerald-300 border-emerald-500/40"
+                            ? "bg-[#B7F000]/15 text-[#B7F000] border-[#B7F000]/40"
                             : isRejected
-                            ? "bg-rose-950/50 text-rose-300 border-rose-500/40"
-                            : "bg-amber-950/50 text-amber-300 border-amber-500/40"
+                            ? "bg-[#EF4444]/15 text-[#FCA5A5] border-[#EF4444]/40"
+                            : "bg-[#1A1A1A] text-[#A3A3A3] border-[#292929]"
                         }`}
                       >
                         {isAccepted && <CheckCircle size={13} />}
@@ -342,18 +342,18 @@ export default function EnquiriesPage() {
                     {/* Buyer Message Body */}
                     <div className="py-4 space-y-2.5">
                       <div className="flex flex-wrap gap-4 text-xs">
-                        <div className="flex items-center gap-1.5 text-[#F8FAFC]">
-                          <User size={14} className="text-[#A855F7]" />
+                        <div className="flex items-center gap-1.5 text-[#FFFFFF]">
+                          <User size={14} className="text-[#B7F000]" />
                           <span>
                             Buyer: <strong>{enquiry.buyerName}</strong>
                           </span>
                         </div>
 
-                        <div className="flex items-center gap-1.5 text-[#A1A1AA]">
-                          <Phone size={14} className="text-[#A855F7]" />
+                        <div className="flex items-center gap-1.5 text-[#A3A3A3]">
+                          <Phone size={14} className="text-[#B7F000]" />
                           <a
                             href={`tel:${enquiry.buyerPhone}`}
-                            className="hover:text-[#C084FC] hover:underline"
+                            className="hover:text-[#B7F000] hover:underline"
                           >
                             {enquiry.buyerPhone}
                           </a>
@@ -363,18 +363,18 @@ export default function EnquiriesPage() {
                       {/* Offered Price Highlight */}
                       {enquiry.offerPrice !== null &&
                         enquiry.offerPrice !== undefined && (
-                          <div className="inline-flex items-center gap-1.5 bg-[#1E1930] text-[#D8B4FE] border border-[#A855F7]/40 px-3 py-1.5 rounded-xl text-xs font-semibold">
-                            <Tag size={14} className="text-[#A855F7]" />
+                          <div className="inline-flex items-center gap-1.5 bg-[#1A1A1A] text-[#A3A3A3] border border-[#B7F000]/40 px-3 py-1.5 rounded-xl text-xs font-semibold">
+                            <Tag size={14} className="text-[#B7F000]" />
                             <span>Offered Price: ₹{enquiry.offerPrice}</span>
                           </div>
                         )}
 
                       {/* Message Text */}
-                      <div className="bg-[#100D1B] rounded-xl p-3.5 text-sm text-[#F8FAFC] leading-relaxed border border-[#302641]">
+                      <div className="bg-[#0A0A0A] rounded-xl p-3.5 text-sm text-[#FFFFFF] leading-relaxed border border-[#292929]">
                         &quot;{enquiry.message}&quot;
                       </div>
 
-                      <div className="text-[11px] text-[#71717A]">
+                      <div className="text-[11px] text-[#737373]">
                         Received on{" "}
                         {new Date(enquiry.createdAt).toLocaleString()}
                       </div>
@@ -382,11 +382,11 @@ export default function EnquiriesPage() {
 
                     {/* Actions for Pending Enquiries */}
                     {isPending && (
-                      <div className="flex flex-wrap items-center gap-3 pt-3 border-t border-[#302641]">
+                      <div className="flex flex-wrap items-center gap-3 pt-3 border-t border-[#292929]">
                         <button
                           onClick={() => updateStatus(enquiry._id, "Accepted")}
                           disabled={updatingId === enquiry._id}
-                          className="flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs px-5 py-2.5 rounded-xl transition disabled:opacity-50 shadow-sm"
+                          className="flex items-center gap-1.5 bg-[#B7F000] hover:bg-[#A2D900] text-[#000000] font-semibold text-xs px-5 py-2.5 rounded-xl transition disabled:opacity-50 shadow-sm"
                         >
                           <CheckCircle size={14} />
                           {updatingId === enquiry._id ? "Processing..." : "Accept Offer & Reserve"}
@@ -395,7 +395,7 @@ export default function EnquiriesPage() {
                         <button
                           onClick={() => updateStatus(enquiry._id, "Rejected")}
                           disabled={updatingId === enquiry._id}
-                          className="flex items-center gap-1.5 bg-rose-600 hover:bg-rose-500 text-white font-semibold text-xs px-5 py-2.5 rounded-xl transition disabled:opacity-50 shadow-sm"
+                          className="flex items-center gap-1.5 bg-[#1A1A1A] hover:bg-[#EF4444]/20 text-[#FCA5A5] border border-[#EF4444]/40 font-semibold text-xs px-5 py-2.5 rounded-xl transition disabled:opacity-50 shadow-sm"
                         >
                           <XCircle size={14} />
                           {updatingId === enquiry._id ? "Processing..." : "Decline Offer"}
@@ -403,7 +403,7 @@ export default function EnquiriesPage() {
 
                         <a
                           href={`tel:${enquiry.buyerPhone}`}
-                          className="text-xs font-medium text-[#D8B4FE] hover:text-white ml-auto flex items-center gap-1 transition"
+                          className="text-xs font-medium text-[#A3A3A3] hover:text-white ml-auto flex items-center gap-1 transition"
                         >
                           <Phone size={14} />
                           Call Buyer

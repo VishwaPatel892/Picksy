@@ -20,7 +20,7 @@ export async function GET(request: NextRequest) {
     const buyerPhone = searchParams.get("buyerPhone")?.trim();
     const productId = searchParams.get("productId")?.trim();
 
-    interface IEnquiryFilter {
+    interface IEnquiryFilter {       
       product?: unknown;
       buyerPhone?: unknown;
     }
