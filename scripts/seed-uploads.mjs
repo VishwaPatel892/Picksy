@@ -53,7 +53,7 @@ const items = [
     category: "Electronics",
     condition: "Like New",
     emoji: "💻",
-    image: "/images/demo/laptop.png",
+    image: "/images/demo/laptop.jpg",
     seller: "Aarav Sharma",
     phone: "9876543210",
     description:
@@ -71,7 +71,7 @@ const items = [
     category: "Accessories",
     condition: "Like New",
     emoji: "🎧",
-    image: "/images/demo/headphones.png",
+    image: "/images/demo/headphones.jpg",
     seller: "Rohan Verma",
     phone: "9765432109",
     description:
@@ -89,7 +89,7 @@ const items = [
     category: "Furniture",
     condition: "Good",
     emoji: "🪑",
-    image: "/images/demo/ergonomic-chair.png",
+    image: "/images/demo/ergonomic-chair.jpg",
     seller: "Sneha Patel",
     phone: "9823456781",
     description:
@@ -107,7 +107,7 @@ const items = [
     category: "Sports Equipment",
     condition: "Like New",
     emoji: "🏏",
-    image: "/images/demo/cricket-kit.png",
+    image: "/images/demo/cricket-kit.jpg",
     seller: "Karan Mehta",
     phone: "9811223344",
     description:
@@ -125,7 +125,7 @@ const items = [
     category: "Books & Study Materials",
     condition: "Like New",
     emoji: "📘",
-    image: "/images/demo/computer-book.png",
+    image: "/images/demo/computer-book.jpg",
     seller: "Diya Nair",
     phone: "9898765432",
     description:
@@ -143,7 +143,7 @@ const items = [
     category: "Electronics",
     condition: "Good",
     emoji: "⌨️",
-    image: "/images/demo/keyboard.png",
+    image: "/images/demo/keyboard.jpg",
     seller: "Vikram Joshi",
     phone: "9900112233",
     description:
@@ -161,7 +161,7 @@ const items = [
     category: "Books & Study Materials",
     condition: "Good",
     emoji: "📚",
-    image: "/images/demo/textbooks.png",
+    image: "/images/demo/textbooks.jpg",
     seller: "Ananya Rao",
     phone: "9845612345",
     description:
@@ -179,7 +179,7 @@ const items = [
     category: "Stationery",
     condition: "New",
     emoji: "✏️",
-    image: "/images/demo/desk-organizer.png",
+    image: "/images/demo/desk-organizer.jpg",
     seller: "Meera Iyer",
     phone: "9871234560",
     description:
@@ -197,7 +197,7 @@ const items = [
     category: "Stationery",
     condition: "Like New",
     emoji: "🖊️",
-    image: "/images/demo/study-kit.png",
+    image: "/images/demo/study-kit.jpg",
     seller: "Arjun Kulkarni",
     phone: "9765123498",
     description:
@@ -215,7 +215,7 @@ const items = [
     category: "Accessories",
     condition: "Like New",
     emoji: "👓",
-    image: "/images/demo/glasses.png",
+    image: "/images/demo/glasses.jpg",
     seller: "Riya Kapoor",
     phone: "9820192837",
     description:
@@ -233,7 +233,7 @@ const items = [
     category: "Others",
     condition: "New",
     emoji: "☕",
-    image: "/images/demo/coffee-mug.png",
+    image: "/images/demo/coffee-mug.jpg",
     seller: "Kabir Malhotra",
     phone: "9812349876",
     description:
@@ -251,7 +251,7 @@ const items = [
     category: "Stationery",
     condition: "New",
     emoji: "📁",
-    image: "/images/demo/binder-dividers.png",
+    image: "/images/demo/binder-dividers.jpg",
     seller: "Neha Desai",
     phone: "9833445566",
     description:
